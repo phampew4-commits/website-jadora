@@ -1,0 +1,141 @@
+/* ===== Hiệu ứng lấy ý từ lucianlabs (đợt 28/11/2026) — đi cùng js/lucian.js ===== */
+
+/* 1. ảnh bay vào giỏ + giỏ lắc */
+.lc-bay{position:fixed;z-index:300;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 14px 30px -10px rgba(42,38,34,.45)}
+.d-gio.lc-lac{animation:lc-lac .6s var(--nhay)}
+.d-gio.lc-lac .gio-so{animation:lc-nay-so .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lc-lac{20%{rotate:-12deg}45%{rotate:9deg}70%{rotate:-5deg}}
+@keyframes lc-nay-so{40%{scale:1.5}}
+
+/* 2. tim bung */
+/* :where để không đè position:absolute của nút tim trên thẻ (.sp-tim) */
+:where([data-thich]){position:relative}
+[data-thich].lc-nay svg{animation:lc-tim .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lc-tim{0%{scale:.6}55%{scale:1.3}}
+.lc-no{position:absolute;inset:0;pointer-events:none}
+.lc-no::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--dao);animation:lc-vong .6s ease-out both}
+.lc-no i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--dao);animation:lc-cham .65s ease-out both;rotate:calc(var(--k)*51.4deg)}
+.lc-no i:nth-child(1){--k:0}.lc-no i:nth-child(2){--k:1}.lc-no i:nth-child(3){--k:2}.lc-no i:nth-child(4){--k:3}.lc-no i:nth-child(5){--k:4}.lc-no i:nth-child(6){--k:5}.lc-no i:nth-child(7){--k:6}
+.lc-no i:nth-child(even){background:var(--reu)}
+@keyframes lc-vong{from{scale:.3;opacity:1}to{scale:1.5;opacity:0}}
+@keyframes lc-cham{from{translate:0 0;opacity:1}to{translate:0 -26px;opacity:0}}
+
+/* 3. thông báo */
+.toast.lc-bao{display:flex;align-items:center;gap:10px;padding:12px 22px 12px 14px;overflow:hidden;max-width:calc(100vw - 32px)}
+.toast.lc-bao svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--dao-nhat,#FBD2B0);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toast.lc-bao svg circle{stroke-dasharray:63;stroke-dashoffset:63}
+.toast.lc-bao svg path{stroke-dasharray:16;stroke-dashoffset:16}
+.toast.lc-bao.hien svg circle{animation:lc-ve .5s .1s ease-out forwards}
+.toast.lc-bao.hien svg path{animation:lc-ve .35s .45s ease-out forwards}
+@keyframes lc-ve{to{stroke-dashoffset:0}}
+.toast.lc-bao i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--dao);transform-origin:left;scale:0 1}
+.toast.lc-bao.hien i{animation:lc-gio 2.6s linear forwards}
+@keyframes lc-gio{from{scale:1 1}to{scale:0 1}}
+
+/* 4. viên nền trượt */
+.lc-truot{position:relative}
+.lc-truot>.lc-vien{position:absolute;z-index:0;border-radius:999px;background:var(--muc);pointer-events:none;opacity:0;transition:left .5s cubic-bezier(.34,1.3,.64,1),top .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1),height .3s,opacity .3s}
+.lc-truot>button,.lc-truot>a{position:relative;z-index:1}
+.lc-truot>.chon{background:transparent!important;border-color:transparent!important}
+
+/* 5–6. nút */
+.nut{transition:.35s var(--nhay),translate .25s ease-out}
+.lc-lan{display:inline-grid;overflow:hidden;line-height:1.2;vertical-align:middle}
+.lc-lan>span{grid-area:1/1;transition:translate .45s var(--nhay)}
+.lc-lan>span+span{translate:0 120%}
+.nut:hover .lc-lan>span:first-child{translate:0 -120%}
+.nut:hover .lc-lan>span+span{translate:0 0}
+
+/* 7. ảnh từ mờ sang nét */
+img.lc-ro{animation:lc-ro .65s var(--nhay)}
+@keyframes lc-ro{from{filter:blur(14px)}}
+
+/* 8. logo gợn sóng */
+.lc-logo i{display:inline-block;font-style:normal}
+.lc-logo:hover i{animation:lc-song .7s var(--nhay);animation-delay:calc(var(--i)*45ms)}
+@keyframes lc-song{35%{translate:0 -6px}}
+
+/* 9. vạch chỉ ảnh đang xem trên thẻ */
+.lc-vach{position:absolute;left:10px;right:10px;bottom:9px;display:flex;gap:4px;z-index:3;opacity:0;transition:opacity .3s;pointer-events:none}
+.sp:hover .lc-vach{opacity:1}
+.lc-vach i{flex:1;height:2.500px;border-radius:2px;background:rgba(255,253,248,.55);transition:background .25s}
+.lc-vach i.bat{background:#FFFDF8}
+/* thẻ có vạch ảnh: nhấc nút Thêm vào giỏ lên để không dính vào vạch */
+@media(hover:hover){.sp:has(.lc-vach) .sp-them{bottom:24px}}
+
+/* 10. khung xương */
+.lc-xuong i{display:block;aspect-ratio:1;border-radius:6px;background:var(--kem2)}
+.lc-xuong b{display:block;height:.8rem;margin-top:.8rem;border-radius:99px;background:var(--kem2);width:74%}
+.lc-xuong b+b{width:38%;margin-top:.5rem}
+.lc-xuong{animation:lc-tho 1.4s ease-in-out infinite alternate}
+.lc-xuong:nth-child(2n){animation-delay:.2s}.lc-xuong:nth-child(3n){animation-delay:.4s}
+@keyframes lc-tho{from{opacity:.55}to{opacity:1}}
+
+/* 11. kính lúp */
+.lc-kinh{position:fixed;z-index:120;width:12.500rem;height:12.500rem;border-radius:50%;pointer-events:none;background-color:var(--kem2);background-repeat:no-repeat;border:3px solid #FFFDF8;box-shadow:0 18px 40px -14px rgba(42,38,34,.55),inset 0 0 0 1px rgba(42,38,34,.12);opacity:0;scale:.6;transition:opacity .2s,scale .25s var(--nhay)}
+.lc-kinh.hien{opacity:1;scale:1}
+#khung:hover{cursor:zoom-in}
+
+/* 12. số lượng cuộn */
+.so-luong span,.so-luong b{display:inline-block}
+.lc-len{animation:lc-len .32s var(--nhay)}
+.lc-xuong2{animation:lc-xuong2 .32s var(--nhay)}
+@keyframes lc-len{from{translate:0 70%;opacity:0}}
+@keyframes lc-xuong2{from{translate:0 -70%;opacity:0}}
+
+/* 13. các bước mua hàng */
+.lc-buoc{list-style:none;display:flex;align-items:center;gap:0;margin:0 0 clamp(22px,3vw,40px);padding:0;font-size:.82rem;letter-spacing:.06em;color:var(--nhat)}
+.lc-buoc li{display:flex;align-items:center;gap:10px;flex:none}
+.lc-buoc li+li::before{content:"";width:clamp(26px,6vw,90px);height:1.500px;margin:0 14px;background:linear-gradient(90deg,var(--reu) var(--day,0%),var(--vien-dam) var(--day,0%))}
+.lc-buoc li.dang+li::before{--day:0%}
+.lc-buoc li.xong2+li::before{--day:100%}
+.lc-buoc span{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:1.500px solid var(--vien-dam);font-size:.78rem;transition:.3s}
+.lc-buoc svg{width:.95rem;height:.95rem;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;animation:lc-ve2 .5s ease-out both}
+@keyframes lc-ve2{from{stroke-dashoffset:22}}
+.lc-buoc li.xong2 span{background:var(--reu);border-color:var(--reu)}
+.lc-buoc li.dang span{border-color:var(--muc);color:var(--muc);box-shadow:0 0 0 4px rgba(88,117,83,.14)}
+.lc-buoc li.dang b{color:var(--muc)}
+.lc-buoc b{font-weight:500}
+.lc-buoc a{color:var(--reu);text-decoration:underline;text-underline-offset:3px}
+
+/* 14. nhãn trồi lên viền */
+.lc-o{position:relative}
+.lc-o>label{position:absolute;left:14px;top:1.45rem;translate:0 -50%;z-index:1;margin:0;padding:0 6px;pointer-events:none;color:var(--nhat);background:transparent;transition:top .22s var(--nhay),font-size .22s var(--nhay),color .22s,background .22s;white-space:nowrap;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis}
+.lc-o.lc-dai>label{top:1.3rem}
+.lc-o:not(.lc-tieu) ::placeholder{color:transparent}
+.lc-o.lc-tieu>label{top:0;font-size:.72rem;color:var(--reu);background:var(--kem)}
+.lc-o>input,.lc-o>textarea{margin-top:0}
+
+/* 15. la bàn 404 */
+.lc-laban{display:inline-block;width:.72em;height:.72em;margin:0 .04em;vertical-align:-.04em;overflow:visible}
+.lc-laban circle{fill:none;stroke:currentColor;stroke-width:5}
+.lc-laban .tam{fill:currentColor;stroke:none}
+.lc-laban .kim{transform-box:view-box;transform-origin:50px 50px;transition:rotate .5s cubic-bezier(.34,1.56,.64,1)}
+.lc-laban .kim path{fill:currentColor;opacity:.45}
+.lc-laban .kim .bac{fill:var(--dao);opacity:1}
+
+/* 16. câu nói: từng chữ từ nhoè thành rõ */
+.lc-tu{display:inline-block}
+.lc-doc .lc-tu{animation:lc-tu .7s var(--nhay) both;animation-delay:calc(var(--w)*42ms)}
+@keyframes lc-tu{from{opacity:0;filter:blur(7px);translate:0 .25em}}
+
+/* 18. chữ khớp trong gợi ý tìm kiếm */
+.d-goi mark{background:rgba(245,145,120,.28);color:inherit;border-radius:3px;padding:0 1px}
+
+/* trạng thái trống: hình nhấp nhô nhẹ (ý #440) */
+.trong-rong svg{animation:lc-noi 3.6s ease-in-out infinite}
+@keyframes lc-noi{50%{translate:0 -8px}}
+
+/* liên kết chân trang: gạch chân vẽ từ trái sang (ý #373) */
+.chan ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--nhay),color .3s;padding-bottom:2px}
+.chan ul a:hover{background-size:100% 1px}
+
+@media(prefers-reduced-motion:reduce){.lc-xuong,.trong-rong svg,.lc-doc .lc-tu,img.lc-ro{animation:none!important}}
+
+/* ===== Nhóm 1 (js/dong.js): Lenis · tiêu đề từng dòng · lưới trượt ===== */
+/* mặt nạ từng dòng: nới trên dưới để dấu tiếng Việt (ẳ, ỗ, ự…) không bị cắt */
+.lc-dong-mask,[class*="dong-mask"]{padding-block:.22em;margin-block:-.22em}
+.lc-dong{will-change:transform}
+/* lưới đang được Flip điều khiển: tắt hiệu ứng hiện mặc định của thẻ để hai thứ không giành nhau */
+.lc-flip .sp{animation:none!important}
+html.lc-lenis{scroll-behavior:auto}

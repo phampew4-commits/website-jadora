@@ -4,31 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Câu chuyện · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/phu.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
 
 <main>
-  <div class="bb trang-dau">
-    <p class="nhan">Câu chuyện</p>
-    <h1>Câu chuyện</h1>
-    <p style="margin-top:22px;font-size:1.08rem;max-width:680px">Chúng tôi bắt đầu từ một quầy nhỏ bán phỉ thuý, nơi khách cầm từng viên ngọc lên soi dưới đèn trước khi quyết định. Trang web này giữ đúng tinh thần đó: ảnh thật, giá thật, và một người thật trả lời khi bạn nhắn.</p>
-  </div>
+  <!-- Trang Câu chuyện (thiết kế lại 29/11/2026) — kiểu ở css/phu.css. Chữ giữ nguyên bản cũ; ảnh và con số lấy từ kho thật. -->
+  <section class="bb cc-dau">
+    <div class="cc-chu">
+      <p class="nhan">Câu chuyện</p>
+      <h1>Ngọc thật, <em>chọn bằng tay</em></h1>
+      <p class="cc-mo">Chúng tôi bắt đầu từ một quầy nhỏ bán phỉ thuý, nơi khách cầm từng viên ngọc lên soi dưới đèn trước khi quyết định. Trang web này giữ đúng tinh thần đó: ảnh thật, giá thật, và một người thật trả lời khi bạn nhắn.</p>
+      <div class="tr-nut"><a class="nut toi" href="san-pham.html">Xem sản phẩm</a><a class="nut vien" href="lien-he.html">Ghé cửa hàng</a></div>
+    </div>
+    <div class="cc-anh" id="cc-anh" aria-hidden="true"></div>
+  </section>
+
+  <section class="bb cc-so" id="cc-so"></section>
 
   <section class="quy-trinh">
     <div class="bb qt-luoi">
       <div class="len">
         <p class="nhan" style="color:rgba(255,255,255,.5)">Cách chúng tôi làm</p>
-        <h2>Ba bước, <em>không vội</em></h2>
+        <h2 id="cc-buoc-td">Từng bước, <em>không vội</em></h2>
       </div>
       <div class="qt-ds" id="quy-trinh"></div>
     </div>
   </section>
 
-  <section class="khoi">
+  <section class="bb cc-cam">
+    <div class="dau-khoi len"><p class="nhan">Điều chúng tôi giữ</p><h2>Mua ngọc qua mạng <em>mà vẫn yên tâm</em></h2></div>
+    <div class="cc-cam-ds" id="cc-cam"></div>
+  </section>
+
+  <section class="bb cc-tiem" id="cc-tiem"></section>
+
+  <section class="khoi cc-sap">
     <div class="bb" style="max-width:760px">
       <div class="dau-khoi len"><p class="nhan">Sắp tới</p><h2>Thêm đồ <em>thủ công</em></h2></div>
       <p class="len">Bên cạnh phỉ thuý, chúng tôi đang chuẩn bị một dòng đồ làm tay: dây thắt nút, túi vải đựng trang sức, hộp gỗ. Cùng một nguyên tắc — số lượng ít, làm kỹ, và nói rõ món đó được làm ra như thế nào.</p>
@@ -39,14 +54,36 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
+<script src="js/hinh.js?v=261129084303"></script>
 <script>
 khoiDong(function(){
-  $('#quy-trinh').innerHTML=(CH.quyTrinh||[]).map(function(q){
+  var L=CH.lienHe||{}, T=CH.thuongHieu||{}, H=window.HINH_NET||{}, qt=CH.quyTrinh||[];
+  if(T.slogan){ var p2=T.slogan.split(','); $('.cc-dau h1').innerHTML=p2.length>1? e(p2[0])+', <em>'+e(p2.slice(1).join(',').trim())+'</em>' : e(T.slogan) }
+  /* ba ảnh thật: ba chuỗi mới nhất có ảnh */
+  var ba=DS.filter(function(x){return x.loai==='chuoi'&&x.anh&&x.anh.length}).sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)});
+  var chon=[], ten={}; ba.forEach(function(x){ if(chon.length<3&&!ten[x.ten]){ten[x.ten]=1; chon.push(x)} });
+  $('#cc-anh').innerHTML=chon.map(function(x,i){return '<a class="a'+(i+1)+'" href="'+linkSp(x)+'" tabindex="-1"><img src="'+anh(x.anh[0],i?600:1000)+'" alt="" referrerpolicy="no-referrer"></a>'}).join('');
+  /* con số thật, đếm từ kho */
+  function so(n,chu){return '<div><b>'+n+'</b><span>'+chu+'</span></div>'}
+  function veSo(){ var vd=Object.keys(window.VIDEO||{}).filter(function(m){return timSp(m)}).length;
+    $('#cc-so').innerHTML=so(DS.length,'món đang có, mỗi món một mã')+so(DS.filter(function(x){return x.loai==='chuoi'||x.loai==='tron'}).length,'chuỗi xâu bằng tay')+
+      (vd?so(vd,'món có video quay thật'):'')+(L.gio?so(e(L.gio.replace(/\s*mỗi ngày\s*$/i,'')),/mỗi ngày/i.test(L.gio)?'mở cửa mỗi ngày':'giờ mở cửa'):'') }
+  veSo(); if(window.VIDEO_SAN) VIDEO_SAN.then(veSo);
+  /* các bước: tiêu đề đếm đúng số bước trong cấu hình */
+  var CHU=['','Một','Hai','Ba','Bốn','Năm','Sáu','Bảy','Tám','Chín','Mười'];
+  if(qt.length) $('#cc-buoc-td').innerHTML=(CHU[qt.length]||qt.length)+' bước, <em>không vội</em>';
+  $('#quy-trinh').innerHTML=qt.map(function(q){
     return '<div class="qt-mon len"><div class="qt-so">'+e(q.so)+'</div><div><h3>'+nd(q.ten)+'</h3><p>'+e(q.chu)+'</p></div></div>'}).join('');
+  $('#cc-cam').innerHTML=(CH.camKet||[]).map(function(c){return '<div class="len">'+(H[c.icon]||H.khien||'')+'<b>'+e(c.chu)+'</b></div>'}).join('');
+  /* cửa hàng */
+  $('#cc-tiem').innerHTML='<div class="cc-tiem-the len"><div><p class="nhan">Cửa hàng</p><h2>Ghé xem <em>tận tay</em></h2>'+
+      '<ul><li>'+(H.ghim||'')+'<span>'+e(L.diaChi||'')+'</span></li><li>'+(H.gio||'')+'<span>Mở cửa '+e(L.gio||'')+'</span></li><li>'+(H.goi||'')+'<a href="tel:'+e(L.sdt)+'">'+e(L.sdt)+'</a></li></ul></div>'+
+    '<div class="tr-nut">'+(L.banDo?'<a class="nut vien" target="_blank" rel="noopener" href="'+e(L.banDo)+'">Xem bản đồ</a>':'')+'<a class="nut dac" target="_blank" rel="noopener" href="https://zalo.me/'+e(L.zalo||L.sdt)+'">Nhắn Zalo</a></div></div>';
+  if(window.theoDoiLen) theoDoiLen();
 });
 </script>
 </body>

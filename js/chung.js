@@ -129,7 +129,9 @@ function khoiDong(cb){
     DS=kq[1].filter(function(x){return x && x.ten && AN.indexOf(String(x.ma))<0});
     docGio(); veDau(); veChan();
     if(cb) cb();
-    if(window.cuonMuot && (CH.tinhNang||{}).cuonMuot!==false) cuonMuot();
+    /* cuộn mượt: Lenis (js/dong.js) lo. Thư viện không tải được sau 4 giây thì quay về bộ cuộn mượt tự viết trong hieu-ung.js */
+    window.CUON_MUOT=(CH.tinhNang||{}).cuonMuot!==false;
+    setTimeout(function(){ if(window.CUON_MUOT && !window.LENIS && !window.Lenis && window.cuonMuot) cuonMuot() },4000);
     theoDoiLen();
     trangSan();
   }).catch(function(err){
@@ -137,3 +139,20 @@ function khoiDong(cb){
     document.body.insertAdjacentHTML('afterbegin','<p style="padding:30px;text-align:center">Không đọc được dữ liệu. Hãy mở web qua máy chủ chứ đừng mở thẳng file.</p>');
   });
 }
+
+/* ---------- hiệu ứng thêm (js/lucian.js + css/lucian.css): nạp ở mọi trang, cùng số phiên bản với file này ---------- */
+(function(){
+  var s=document.querySelector('script[src*="js/chung.js"]'), v=(s&&s.src.split('?v=')[1])||'1';
+  var l=document.createElement('link'); l.rel='stylesheet'; l.href='css/lucian.css?v='+v; document.head.appendChild(l);
+  var l2=document.createElement('link'); l2.rel='stylesheet'; l2.href='css/nhom2.css?v='+v; document.head.appendChild(l2);
+  var j2=document.createElement('script'); j2.src='js/nhom2.js?v='+v; j2.defer=true; document.head.appendChild(j2);
+  var l3=document.createElement('link'); l3.rel='stylesheet'; l3.href='css/nhom3.css?v='+v; document.head.appendChild(l3);
+  var j3=document.createElement('script'); j3.src='js/nhom3.js?v='+v; j3.defer=true; document.head.appendChild(j3);
+  var l4=document.createElement('link'); l4.rel='stylesheet'; l4.href='css/nhom4.css?v='+v; document.head.appendChild(l4);
+  var j4=document.createElement('script'); j4.src='js/nhom4.js?v='+v; j4.defer=true; document.head.appendChild(j4);
+  var j=document.createElement('script'); j.src='js/lucian.js?v='+v; j.defer=true; document.head.appendChild(j);
+  /* thư viện ngoài (ghim phiên bản) rồi tới js/dong.js — nạp theo đúng thứ tự, không chặn trang */
+  var C='https://cdn.jsdelivr.net/npm/', lc=document.createElement('link'); lc.rel='stylesheet'; lc.href=C+'lenis@1.3.29/dist/lenis.css'; document.head.appendChild(lc);
+  [C+'lenis@1.3.29/dist/lenis.min.js', C+'gsap@3.13.0/dist/gsap.min.js', C+'gsap@3.13.0/dist/SplitText.min.js', C+'gsap@3.13.0/dist/Flip.min.js', 'js/dong.js?v='+v].forEach(function(u){
+    var t=document.createElement('script'); t.src=u; t.async=false; document.head.appendChild(t) });
+})();

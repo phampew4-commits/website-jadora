@@ -1,0 +1,74 @@
+/* ===== Nhóm 2 (28/11/2026) — đi cùng js/nhom2.js ===== */
+
+/* 1. số tiền chạy: chữ số rộng bằng nhau để con số không rung khi đếm */
+.n2-so{font-variant-numeric:tabular-nums}
+
+/* 2. xem nhanh — nút con mắt trên thẻ (chỉ máy có chuột) */
+.n2-xn{position:absolute;top:56px;right:10px;z-index:3;width:38px;height:38px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--muc);display:grid;place-items:center;opacity:0;translate:6px 0;transition:opacity .3s,translate .35s var(--nhay),scale .15s,background .3s,color .3s}
+.n2-xn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.n2-xn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sp:hover .n2-xn,.n2-xn:focus-visible{opacity:1;translate:0 0}
+.n2-xn:hover{background:var(--muc);color:var(--kem)}
+.n2-xn:active{scale:.9}
+@media(hover:none),(max-width:700px){.n2-xn{display:none}}
+
+/* hộp xem nhanh */
+.n2-xem{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;background:rgba(42,38,34,.46);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.n2-xem.mo{opacity:1;visibility:visible}
+.n2-hop{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);width:min(100%,62rem);max-height:min(88svh,44rem);background:var(--kem);border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(42,38,34,.55);scale:.96;translate:0 14px;transition:scale .45s var(--nhay),translate .45s var(--nhay)}
+.n2-xem.mo .n2-hop{scale:1;translate:0 0}
+.n2-dong{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:999px;background:rgba(255,253,248,.9);color:var(--than);transition:background .3s}
+.n2-dong:hover{background:var(--kem2)}
+.n2-anh{position:relative;background:var(--kem2);height:100%;min-height:min(31rem,76svh);overflow:hidden}
+.n2-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.n2-anh img.n2-vao{animation:n2-vao .45s var(--nhay)}
+@keyframes n2-vao{from{opacity:.25;scale:1.03}}
+.n2-mt{position:absolute;top:50%;left:12px;translate:0 -50%;width:40px;height:40px;border-radius:999px;background:rgba(255,253,248,.9);color:var(--muc);opacity:0;transition:opacity .3s,background .3s}
+.n2-mt.sau{left:auto;right:12px}
+.n2-anh:hover .n2-mt,.n2-mt:focus-visible{opacity:1}
+.n2-mt:hover{background:#fff}
+.n2-cham{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
+.n2-cham button{width:7px;height:7px;padding:0;border-radius:99px;background:rgba(255,253,248,.6);transition:width .35s var(--nhay),background .3s}
+.n2-cham button.bat{width:22px;background:#FFFDF8}
+.mot-anh .n2-mt{display:none}
+.n2-tt{padding:clamp(1.5rem,3vw,2.6rem);overflow-y:auto;display:flex;flex-direction:column}
+.n2-loai{margin:0 0 .7rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--nhat)}
+.n2-tt h3{margin:0 2.4rem .9rem 0;font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.2;color:var(--muc)}
+.n2-gia{font-family:var(--serif);font-size:1.6rem;line-height:1.1;color:var(--muc)}
+.n2-hang{display:flex;align-items:center;gap:8px;margin:.7rem 0 1.4rem;font-size:.84rem;color:var(--nhat)}
+.n2-hang i{width:8px;height:8px;border-radius:999px;background:var(--reu);box-shadow:0 0 0 4px rgba(88,117,83,.18)}
+.n2-td{margin:0 0 .6rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--nhat)}
+.n2-vien{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.5rem}
+.n2-vien span{border:1px solid var(--vien);border-radius:999px;padding:6px 13px;font-size:.84rem;color:var(--muc)}
+.n2-mua{display:grid;gap:10px;margin-top:auto}
+.n2-ghi{margin:.9rem 0 0;font-size:.8rem;color:var(--nhat);text-align:center}
+@media(max-width:820px){
+  .n2-hop{grid-template-columns:1fr;overflow-y:auto}
+  .n2-anh{min-height:0;height:46svh}
+}
+
+/* 3. chụm để phóng to */
+.n2-phong img{touch-action:none;user-select:none;-webkit-user-drag:none;cursor:zoom-in;will-change:transform}
+.n2-phong.n2-to img{cursor:grab}
+.n2-phong.n2-to img:active{cursor:grabbing}
+.n2-phong .dong{z-index:2}
+.n2-goi{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;margin:0;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.8rem;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.n2-phong.n2-to .n2-goi{opacity:0}
+
+/* 4. giỏ dạng tấm kéo trên điện thoại */
+@media(max-width:700px){
+  .ng-hop{top:auto;left:0;right:0;width:100%;max-height:88svh;border-radius:22px 22px 0 0;translate:0 100%;box-shadow:0 -20px 60px rgba(0,0,0,.18);overflow:hidden}
+  .ng.mo .ng-hop{translate:0 0}
+  .ng-dau{position:relative;padding:28px 20px 14px;touch-action:none;cursor:grab}
+  .ng-dau::before{content:"";position:absolute;top:10px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:99px;background:var(--vien-dam)}
+  .ng-than{min-height:0;padding:2px 20px;overscroll-behavior:contain}
+  .ng-chan{padding:14px 20px calc(18px + env(safe-area-inset-bottom))}
+  .ng-rong{padding:40px 0 50px}
+}
+
+/* 4b. vuốt để xoá món trong ngăn giỏ */
+.ng-mon{touch-action:pan-y;transition:translate .25s var(--nhay),opacity .25s}
+.ng-mon.n2-vuot{transition:none}
+.ng-mon.n2-du .ten{color:var(--dao)}
+
+@media(prefers-reduced-motion:reduce){.n2-hop,.n2-xn,.n2-anh img.n2-vao{transition:none;animation:none}}

@@ -4,53 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liên hệ · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/phu.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
 
 <main class="bb">
-  <div class="trang-dau">
+  <!-- Trang Liên hệ (thiết kế lại 29/11/2026) — kiểu ở css/phu.css -->
+  <div class="trang-dau lh-dau">
     <p class="nhan">Liên hệ</p>
-    <h1>Liên hệ</h1>
-    <p style="margin-top:18px;max-width:560px">Hỏi về một món, nhờ phối chuỗi riêng, hay chỉ cần xem thêm ảnh — kênh nào tiện cho bạn cũng được.</p>
+    <h1>Nhắn cho <em>chúng tôi</em></h1>
+    <p class="lh-mo">Hỏi về một món, nhờ phối chuỗi riêng, hay chỉ cần xem thêm ảnh — kênh nào tiện cho bạn cũng được.</p>
   </div>
-  <div class="gui-kenh" id="kenh" style="max-width:420px;margin:0 0 60px"></div>
 
-  <div class="xep" style="margin-bottom:100px;max-width:820px">
-    <details open id="giao"><summary>Giao hàng</summary><div class="noi"><ul>
-      <li id="ghi-chu-ship"></li>
-      <li>Miền Bắc 2–3 ngày, miền Trung và miền Nam 3–5 ngày.</li>
-      <li>Mỗi món được đóng hộp, chèn chống sốc và quay video trước khi gửi.</li>
-      <li>Được mở hộp kiểm tra trước khi thanh toán (COD).</li>
-    </ul></div></details>
-    <details id="doi"><summary>Đổi trả</summary><div class="noi"><ul>
-      <li>Đổi trong vòng 1 ngày kể từ khi nhận nếu món không đúng mô tả, khác ảnh hoặc lỗi do vận chuyển.</li>
-      <li>Cửa hàng chịu phí ship hai chiều trong trường hợp trên.</li>
-    </ul></div></details>
-    <details><summary>Cửa hàng</summary><div class="noi" id="cua-hang"></div></details>
+  <div class="lh-luoi">
+    <div class="lh-kenh" id="kenh"></div>
+    <aside class="lh-tiem" id="tiem"></aside>
+  </div>
+
+  <div class="lh-hoi">
+    <h2>Hỏi nhanh <em>trước khi nhắn</em></h2>
+    <div class="xep">
+      <details open id="giao"><summary>Giao hàng</summary><div class="noi"><ul>
+        <li id="ghi-chu-ship"></li>
+        <li>Miền Bắc 2–3 ngày, miền Trung và miền Nam 3–5 ngày.</li>
+        <li>Mỗi món được đóng hộp, chèn chống sốc và quay video trước khi gửi.</li>
+        <li>Được mở hộp kiểm tra trước khi thanh toán (COD).</li>
+      </ul></div></details>
+      <details id="doi"><summary>Đổi trả</summary><div class="noi"><ul>
+        <li>Đổi trong vòng 1 ngày kể từ khi nhận nếu món không đúng mô tả, khác ảnh hoặc lỗi do vận chuyển.</li>
+        <li>Cửa hàng chịu phí ship hai chiều trong trường hợp trên.</li>
+      </ul></div></details>
+    </div>
+    <p class="lh-them"><a href="hoi-dap.html">Xem tất cả câu hỏi thường gặp →</a></p>
   </div>
 </main>
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
+<script src="js/hinh.js?v=261129084303"></script>
 <script>
 khoiDong(function(){
-  var L=CH.lienHe||{};
-  var k=['<a class="nut dac rong" target="_blank" rel="noopener" href="https://zalo.me/'+e(L.zalo||L.sdt)+'">Nhắn Zalo</a>'];
-  if(L.messenger) k.push('<a class="nut vien rong" target="_blank" rel="noopener" href="https://m.me/'+e(L.messenger)+'">Nhắn Messenger</a>');
-  if(L.instagram) k.push('<a class="nut vien rong" target="_blank" rel="noopener" href="'+e(L.instagram)+'">Instagram</a>');
-  if(L.tiktok) k.push('<a class="nut vien rong" target="_blank" rel="noopener" href="'+e(L.tiktok)+'">TikTok</a>');
-  k.push('<a class="nut vien rong" href="tel:'+e(L.sdt)+'">Gọi '+e(L.sdt)+'</a>');
+  var L=CH.lienHe||{}, H=window.HINH_NET||{};
+  function the(hinh,ten,mo,href,chinh,ngoai){return '<a class="lh-the'+(chinh?' chinh':'')+'" href="'+href+'"'+(ngoai?' target="_blank" rel="noopener"':'')+'>'+(H[hinh]||'')+'<span><b>'+ten+'</b><small>'+mo+'</small></span><i>'+(H.mui||'')+'</i></a>'}
+  var k=[the('nhan','Zalo','Nhắn hỏi món, xin thêm ảnh hoặc video','https://zalo.me/'+e(L.zalo||L.sdt),true,true)];
+  if(L.messenger) k.push(the('nhan','Messenger','Nhắn qua trang Facebook của cửa hàng','https://m.me/'+e(L.messenger),false,true));
+  k.push(the('goi','Gọi '+e(L.sdt),e(L.gio||''),'tel:'+e(L.sdt),false,false));
+  if(L.instagram) k.push(the('anh','Instagram','Ảnh món mới',e(L.instagram),false,true));
+  if(L.tiktok) k.push(the('phim','TikTok','Video quay món thật',e(L.tiktok),false,true));
+  if(L.facebook) k.push(the('nhan','Facebook','Trang của cửa hàng',e(L.facebook),false,true));
   $('#kenh').innerHTML=k.join('');
+  $('#tiem').innerHTML='<p class="nhan">Cửa hàng</p><h2>Ghé xem <em>tận tay</em></h2>'+
+    '<ul><li>'+(H.ghim||'')+'<span>'+e(L.diaChi||'')+'</span></li><li>'+(H.gio||'')+'<span>Mở cửa '+e(L.gio||'')+'</span></li></ul>'+
+    (L.banDo?'<a class="nut vien" href="'+e(L.banDo)+'" target="_blank" rel="noopener">Xem bản đồ</a>':'');
   $('#ghi-chu-ship').textContent=(CH.vanChuyen||{}).ghiChu||'';
-  $('#cua-hang').innerHTML='<ul><li>'+e(L.diaChi||'')+'</li><li>Mở cửa '+e(L.gio||'')+'</li>'+(L.banDo?'<li><a href="'+e(L.banDo)+'" target="_blank" rel="noopener" style="text-decoration:underline">Xem bản đồ</a></li>':'')+'</ul>';
   if(location.hash){var d=$(location.hash); if(d&&d.tagName==='DETAILS') d.open=true}
 });
 </script>

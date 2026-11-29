@@ -4,83 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sản phẩm · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/san-pham.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
 
-<main class="bb">
-  <div class="trang-dau">
-    <p class="nhan">Cửa hàng</p>
-    <h1 id="tieu-de">Sản phẩm</h1>
-  </div>
+<!-- Trang Sản phẩm (thiết kế lại 28/11/2026): đầu trang + ô loại có ảnh + thanh công cụ dính + cột lọc bên trái.
+     Kiểu ở css/san-pham.css. Bộ lọc (giá, chất liệu, cỡ hạt, có video) tính từ tên và giá trong kho, không cần nhập tay. -->
+<main class="bb spt">
+  <nav class="spt-duong" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i>/</i><span id="duong-cuoi">Sản phẩm</span></nav>
 
-  <div class="loc-thanh">
-    <div class="loc-trai"><div class="loc-nhom" id="loc"></div><p class="dem" id="dem"></p></div>
-    <div class="loc-phai">
-    <label class="o-tim"><span aria-hidden="true">⌕</span><input id="tim" type="search" placeholder="Tìm tên hoặc mã…" autocomplete="off"></label>
-    <select class="sx" id="sx" aria-label="Sắp xếp">
-      <option value="moi">Mới nhất</option>
-      <option value="tang">Giá thấp → cao</option>
-      <option value="giam">Giá cao → thấp</option>
-    </select>
+  <header class="spt-dau trang-dau">
+    <div>
+      <h1 id="tieu-de">Sản phẩm</h1>
+      <p class="spt-mo" id="mo-ta"></p>
+    </div>
+    <label class="o-tim spt-tim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg><input id="tim" type="search" placeholder="Tìm tên món hoặc mã…" autocomplete="off"></label>
+  </header>
+
+  <div class="spt-loai" id="loc" role="tablist" aria-label="Loại sản phẩm"></div>
+
+  <div class="spt-thanh">
+    <button type="button" class="spt-nutloc" id="mo-loc" aria-expanded="true" aria-controls="bo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Bộ lọc</span><i id="so-loc" hidden></i></button>
+    <div class="spt-dangloc" id="dang-loc"></div>
+    <p class="dem" id="dem"></p>
+    <div class="spt-phai">
+      <select class="sx" id="sx" aria-label="Sắp xếp">
+        <option value="moi">Mới nhất</option>
+        <option value="tang">Giá thấp → cao</option>
+        <option value="giam">Giá cao → thấp</option>
+      </select>
+      <div class="spt-cot" id="cot" role="group" aria-label="Cỡ ô lưới">
+        <button type="button" data-mat="thua" aria-label="Ô lớn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+        <button type="button" data-mat="day" aria-label="Ô nhỏ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+      </div>
     </div>
   </div>
 
-  <div class="luoi sat" id="luoi"></div>
-  <p style="text-align:center;margin:50px 0 100px"><button class="nut vien" id="them" type="button">Xem thêm</button></p>
+  <div class="spt-than" id="than">
+    <aside class="spt-loc" id="bo-loc" aria-label="Bộ lọc">
+      <div class="spt-loc-hop" data-lenis-prevent>
+        <div class="spt-loc-dau"><b>Bộ lọc</b><button type="button" class="spt-loc-dong" aria-label="Đóng">✕</button></div>
+        <div class="spt-loc-than" id="nhom-loc"></div>
+        <div class="spt-loc-chan"><button type="button" class="nut vien" id="xoa-loc">Xoá lọc</button><button type="button" class="nut dac" id="xem-kq">Xem</button></div>
+      </div>
+    </aside>
+    <div class="spt-kq">
+      <div class="luoi sat" id="luoi"></div>
+      <div class="spt-trong" id="trong" hidden></div>
+      <div class="spt-them" id="khoi-them">
+        <p id="da-xem"></p><div class="spt-vach"><i id="vach"></i></div>
+        <button class="nut vien" id="them" type="button">Xem thêm</button>
+      </div>
+    </div>
+  </div>
 </main>
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
+<script src="js/san-pham.js?v=261129084303"></script>
 <script>
-var chiThich=false, loc='tat', tu='', sx='moi', soHien=0, MOI_LAN=16, kq=[];
-function locDs(){
-  var t=boDau(tu.trim()), dsThich=chiThich?docThich():{};
-  kq=DS.filter(function(x){
-    if(chiThich && !dsThich[x.ma]) return false;
-    if(loc!=='tat' && x.loai!==loc) return false;
-    if(t && boDau(x.ten+' '+x.ma).indexOf(t)<0) return false;
-    return true;
-  });
-  if(sx==='moi') kq.sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)});
-  else if(sx==='tang') kq.sort(function(a,b){return (a.gia||0)-(b.gia||0)});
-  else kq.sort(function(a,b){return (b.gia||0)-(a.gia||0)});
-}
-function ve(lamLai){
-  if(lamLai){locDs(); soHien=0; $('#luoi').innerHTML=''}
-  var doan=kq.slice(soHien,soHien+MOI_LAN);
-  $('#luoi').insertAdjacentHTML('beforeend',doan.map(theSp).join(''));
-  soHien+=doan.length;
-  $('#dem').textContent=kq.length? kq.length+' sản phẩm' : (chiThich?'Bạn chưa lưu món nào. Bấm hình tim trên món bạn thích.':'Không tìm thấy sản phẩm nào');
-  $('#them').style.display=soHien<kq.length?'':'none';
-  $('#tieu-de').innerHTML=chiThich?'Yêu thích':(loc==='tat'?'Sản phẩm':e(LOAI[loc].ten));
-}
-khoiDong(function(){
-  var q=new URLSearchParams(location.search);
-  chiThich=q.get('thich')==='1';
-  if(LOAI[q.get('loai')]) loc=q.get('loai');
-  if(q.get('tim')){tu=q.get('tim');$('#tim').value=tu}
-  var nut=[['tat','Tất cả']].concat(THU_TU.filter(function(k){return DS.some(function(x){return x.loai===k})}).map(function(k){return [k,LOAI[k].ngan]}));
-  $('#loc').innerHTML=nut.map(function(n){return '<button type="button" data-k="'+n[0]+'"'+(n[0]===loc?' class="chon"':'')+'>'+n[1]+'</button>'}).join('');
-  $('#loc').onclick=function(ev){
-    var b=ev.target.closest('button'); if(!b) return;
-    loc=b.dataset.k; $$('#loc button').forEach(function(x){x.classList.toggle('chon',x===b)});
-    history.replaceState(null,'',loc==='tat'?'san-pham.html':'san-pham.html?loai='+loc);
-    ve(true);
-  };
-  var h; $('#tim').oninput=function(){tu=this.value; clearTimeout(h); h=setTimeout(function(){ve(true)},180)};
-  $('#sx').onchange=function(){sx=this.value; ve(true)};
-  $('#them').onclick=function(){ve(false)};
-  ve(true);
-});
+khoiDong(function(){ trangLuoi({}) });   /* toàn bộ phần lọc + lưới nằm ở js/san-pham.js (dùng chung với trang Bộ sưu tập) */
 </script>
-<script src="js/lucian-web.js?v=241126"></script>
+<script src="js/lucian-web.js?v=261129084303"></script>
 </body>
 </html>

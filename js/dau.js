@@ -274,7 +274,7 @@ function veDau() {
   addEventListener('scroll', cap, { passive: true });   /* chỉ đọc vị trí cuộn rồi đổi 1 lớp + 1 thuộc tính, nhẹ nên chạy thẳng */
   nut.addEventListener('click', function () {
     var giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({ top: 0, behavior: giam ? 'auto' : 'smooth' });
+    if (window.LENIS && !giam) window.LENIS.scrollTo(0, { duration: 1.2 }); else scrollTo({ top: 0, behavior: giam ? 'auto' : 'smooth' });
   });
   cap();
 })();

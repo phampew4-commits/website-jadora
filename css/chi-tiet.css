@@ -138,3 +138,78 @@
 .cn-xong b{font-family:var(--serif);font-weight:500;font-size:1.3rem;color:var(--muc)}
 .cn-xong p{margin:6px 0 16px;color:var(--than)}
 @media(max-width:1024px){.cn-luoi{grid-template-columns:1fr}.cn-trai{position:static}}
+
+/* ===== Thiết kế lại 28/11/2026 =====
+   - ảnh nhỏ thành cột dọc bên trái ảnh lớn (máy tính); điện thoại vẫn là hàng ngang bên dưới
+   - cột nào ngắn hơn thì dính theo khi cuộn: cột ảnh dính, cột thông tin trôi tự nhiên (trước đây ngược lại nên dưới ảnh bị trống)
+   - hàng giá + lưu + chép link, dòng giao hàng / đo cỡ, cam kết có hình, cảm nhận trống gom thành dải gọn */
+.ct2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ct2-anh{position:sticky;top:20px}
+.ct2-dinh{position:static}
+.ct2-bo{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:12px;align-items:start}
+.ct2-bo.mot{grid-template-columns:minmax(0,1fr)}
+.ct2-bo .ct2-lon{grid-column:2;grid-row:1}
+.ct2-bo.mot .ct2-lon{grid-column:1}
+.ct2-bo .ct2-nho{grid-column:1;grid-row:1;grid-template-columns:1fr;gap:10px;margin-top:0;max-height:100%;overflow-y:auto;scrollbar-width:none;padding:3px}
+.ct2-bo .ct2-nho::-webkit-scrollbar{display:none}
+.ct2-nho button{border-radius:8px}
+.ct2-loi{margin-top:16px;padding:20px 24px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.ct2-loi blockquote{margin:0;font-size:1.08rem;flex:1 1 20rem}
+
+.ct2-tt h1{font-size:clamp(1.9rem,2.9vw,2.7rem);line-height:1.14;margin-bottom:12px;text-wrap:balance}
+.ct2-mot{margin-bottom:20px}
+.ct2-hang-gia{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.ct2-gia{font-size:2.1rem}
+.ct2-phu{display:flex;gap:6px}
+.ct2-phu .ct2-luu{margin:0;padding:.5rem .9rem;border:1px solid var(--vien);border-radius:999px;text-decoration:none;transition:border-color .3s,background .3s}
+.ct2-phu .ct2-luu:hover{border-color:var(--vien-dam)}
+.ct2-chep svg{stroke-linecap:round;stroke-linejoin:round}
+.ct2-chep.bat{border-color:var(--reu);background:rgba(88,117,83,.08)}
+.ct2-chep.bat span{font-size:0}
+.ct2-chep.bat span::after{content:"Đã chép";font-size:.82rem}
+.ct2-tt-hang{margin:12px 0 24px}
+
+.ct2-mua .nut,.ct2-tt #mua{padding-top:1.05rem;padding-bottom:1.05rem}
+.ct2-luuy{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:.9rem;color:var(--than)}
+.ct2-luuy li{display:flex;align-items:center;gap:10px}
+.ct2-luuy svg,.ct2-cam svg{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:var(--reu);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ct2-luuy b{font-weight:500;color:var(--muc)}
+.ct2-luuy a{color:var(--muc);text-decoration:underline;text-underline-offset:3px}
+.ct2-luuy a:hover{color:var(--reu)}
+.ct2-cam{grid-template-columns:1fr 1fr;gap:10px;padding:0;border:0;margin-top:20px}
+.ct2-cam li{display:flex;align-items:center;gap:10px;padding:.8rem .95rem;border-radius:12px;background:var(--kem2);font-size:.86rem;color:var(--muc)}
+.ct2-cam li::before{display:none}
+.ct2-hoi{margin-top:18px}
+
+/* cảm nhận: chưa có lời nào → một dải gọn thay vì nửa trang trống */
+.cn-luoi.rong{grid-template-columns:1fr;background:var(--kem2);border-radius:18px;padding:clamp(24px,3vw,40px) clamp(22px,3.4vw,48px)}
+.cn-luoi.rong .cn-trai{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 30px;align-items:center}
+.cn-luoi.rong .cn-trai .nhan{grid-column:1/-1;margin:0}
+.cn-luoi.rong .cn-trai h2{grid-column:1;margin:0;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.cn-luoi.rong .cn-rong{grid-column:1;margin:0;max-width:60ch}
+.cn-luoi.rong #cn-mo{grid-column:2;grid-row:2/4;align-self:center}
+.cn-luoi.rong .cn-phai:not(:has(form:not([hidden]),.cn-xong:not([hidden]))){display:none}
+.cn-luoi.rong .cn-phai{margin-top:22px;max-width:44rem}
+
+.ct-goi:empty{display:none}
+.ct-goi+.ct-goi{padding-top:0}
+
+@media(max-width:1024px){
+  .ct2{grid-template-columns:1fr}
+  .ct2-anh{position:static}
+}
+@media(max-width:760px){
+  .ct2-bo{grid-template-columns:1fr}
+  .ct2-bo .ct2-lon{grid-column:1}
+  .ct2-bo .ct2-nho{grid-column:1;grid-row:2;grid-template-columns:repeat(5,1fr);overflow:visible;padding:0}
+  .ct2-cam{grid-template-columns:1fr 1fr}
+  .ct2-cam li{padding:.7rem .75rem;font-size:.8rem}
+  .cn-luoi.rong .cn-trai{grid-template-columns:1fr}
+  .cn-luoi.rong #cn-mo{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+}
+
+/* mũi tên đổi ảnh: kiểu gốc của .mt nằm ở khop-mau.css (chỉ trang chủ nạp) nên ở trang này mũi tên không hiện — khai báo lại tại đây */
+.ct2-lon .mt{position:absolute;z-index:4;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:999px;border:1px solid rgba(42,38,34,.15);background:rgba(255,253,248,.95);color:var(--muc);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s,background .3s,color .3s,border-color .3s}
+.ct2-lon .mt:hover{background:var(--reu);border-color:var(--reu);color:#fff}
+.ct2-lon:hover .mt,.ct2-lon .mt:focus-visible{opacity:1;pointer-events:auto}
+@media(hover:none){.ct2-lon .mt{opacity:1;pointer-events:auto;width:38px;height:38px}}

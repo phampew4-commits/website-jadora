@@ -4,34 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quà tặng · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
-<link rel="stylesheet" href="css/trang.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/trang.css?v=261129084303">
+<link rel="stylesheet" href="css/san-pham.css?v=261129084303">
+<link rel="stylesheet" href="css/phu.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
 
 <main>
-<div class="bb tr-dau"><p class="nhan">Quà tặng</p><h1>Chọn quà <em>theo ngân sách</em></h1><p class="tr-mo">Chọn một mức giá, Jadora lọc ra các món đang có.</p></div><div class="bb" style="padding-bottom:clamp(70px,9vw,120px)"><div class="qt-muc" id="qt-muc"></div><div class="luoi sat" id="qt-luoi"></div><p class="tr-nut" style="justify-content:center;margin-top:34px"><button class="nut vien" id="qt-them" type="button">Xem thêm</button></p></div>
+<div class="bb tr-dau"><p class="nhan">Quà tặng</p><h1>Chọn quà <em>theo ngân sách</em></h1><p class="tr-mo">Chọn một mức giá, Jadora lọc ra các món đang có.</p></div><div class="bb" style="padding-bottom:clamp(70px,9vw,120px)"><div class="qt-muc qt2" id="qt-muc"></div><div class="qt-thanh"><div class="qt-loai" id="qt-loai"></div><select class="sx" id="qt-sx" aria-label="Sắp xếp"><option value="tang">Giá thấp → cao</option><option value="giam">Giá cao → thấp</option><option value="moi">Mới nhất</option></select></div><div class="luoi sat" id="qt-luoi"></div><div class="spt-them" id="qt-khoi"><p id="qt-da"></p><div class="spt-vach"><i id="qt-vach"></i></div><button class="nut vien" id="qt-them" type="button">Xem thêm</button></div></div>
 </main>
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
 <script>
 khoiDong(function(){var L=CH.lienHe||{}; $$('[data-zalo]').forEach(function(a){a.href='https://zalo.me/'+(L.zalo||L.sdt); a.target='_blank'; a.rel='noopener'}); 
-  var MUC=[['Dưới 500k',0,5e5],['500k – 1 triệu',5e5,1e6],['1 – 3 triệu',1e6,3e6],['Trên 3 triệu',3e6,1e12]], im=1, hien=0;
-  function loc(i){return DS.filter(function(x){return x.gia>=MUC[i][1]&&x.gia<MUC[i][2]}).sort(function(a,b){return a.gia-b.gia})}
-  $('#qt-muc').innerHTML=MUC.map(function(m,i){return '<button type="button" data-i="'+i+'"><b>'+m[0]+'</b><span>'+loc(i).length+' món</span></button>'}).join('');
-  function ve(lai){ var ds=loc(im); if(lai){hien=0; $('#qt-luoi').innerHTML=''}
-    $('#qt-luoi').insertAdjacentHTML('beforeend',ds.slice(hien,hien+12).map(theSp).join('')); hien+=12;
-    $('#qt-them').style.display=hien<ds.length?'':'none';
+  var MUC=[['Dưới 500k',0,5e5],['500k – 1 triệu',5e5,1e6],['1 – 3 triệu',1e6,3e6],['3 – 10 triệu',3e6,1e7],['Trên 10 triệu',1e7,1e12]], im=2, hien=0, loai='tat', sx='tang';
+  var q0=new URLSearchParams(location.search); if(MUC[+q0.get('muc')]&&q0.get('muc')!==null) im=+q0.get('muc');
+  function trongMuc(i){return DS.filter(function(x){return x.gia>=MUC[i][1]&&x.gia<MUC[i][2]})}
+  function loc(){ var ds=trongMuc(im).filter(function(x){return loai==='tat'||x.loai===loai});
+    if(sx==='moi') ds.sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)}); else ds.sort(function(a,b){return sx==='tang'?a.gia-b.gia:b.gia-a.gia}); return ds }
+  $('#qt-muc').innerHTML=MUC.map(function(m,i){ var ds=trongMuc(i), dai=ds.filter(function(x){return x.anh&&x.anh.length}).sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)})[0];
+    return '<button type="button" data-i="'+i+'"'+(ds.length?'':' disabled')+'>'+(dai?'<img src="'+anh(dai.anh[0],240)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="rong"></span>')+'<span><b>'+m[0]+'</b><small>'+ds.length+' món</small></span></button>'}).join('');
+  function veLoai(){ var ds=trongMuc(im), co=THU_TU.filter(function(k){return ds.some(function(x){return x.loai===k})}); if(co.indexOf(loai)<0) loai='tat';
+    $('#qt-loai').innerHTML=[['tat','Tất cả',ds.length]].concat(co.map(function(k){return [k,LOAI[k].ngan,ds.filter(function(x){return x.loai===k}).length]})).map(function(c){return '<button type="button" data-k="'+c[0]+'"'+(c[0]===loai?' class="chon"':'')+'>'+c[1]+' <small>'+c[2]+'</small></button>'}).join('') }
+  function ve(lai){ var ds=loc(); if(lai){hien=0; $('#qt-luoi').innerHTML=''; veLoai(); history.replaceState(null,'','qua-tang.html?muc='+im)}
+    $('#qt-luoi').insertAdjacentHTML('beforeend',ds.slice(hien,hien+12).map(theSp).join('')); hien=Math.min(ds.length,hien+12);
+    $('#qt-them').style.display=hien<ds.length?'':'none'; $('#qt-da').textContent='Đang xem '+hien+' / '+ds.length+' món'; $('#qt-vach').style.width=(ds.length?hien/ds.length*100:0)+'%';
     $$('#qt-muc button').forEach(function(b){b.classList.toggle('chon',+b.dataset.i===im)}) }
-  $('#qt-muc').onclick=function(ev){var b=ev.target.closest('button'); if(b){im=+b.dataset.i; ve(true)}};
+  $('#qt-muc').onclick=function(ev){var b=ev.target.closest('button'); if(b&&!b.disabled){im=+b.dataset.i; ve(true)}};
+  $('#qt-loai').onclick=function(ev){var b=ev.target.closest('button'); if(b){loai=b.dataset.k; ve(true)}};
+  $('#qt-sx').onchange=function(){sx=this.value; ve(true)};
   $('#qt-them').onclick=function(){ve(false)}; ve(true);});
 </script>
 </body>

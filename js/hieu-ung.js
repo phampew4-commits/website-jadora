@@ -249,7 +249,7 @@ document.addEventListener('click', function (ev) {
 });
 
 function hieuUng() {
-  cuonMuot();
+  /* cuộn mượt giờ do Lenis lo (js/dong.js); bộ tự viết ở trên chỉ còn là dự phòng, js/chung.js gọi khi Lenis không tải được */
   var hero = document.querySelector('.hero2');
   biaSau(hero); biaTruot(hero);
   anhTheoChuot(document.querySelector('.dm-khoi'));

@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đặt hàng · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/gio-dat.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
@@ -15,10 +16,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
 <script>
 var KHOA_DON='jadora_don';
 function taoMa(){var d=new Date();function p(n){return (n<10?'0':'')+n} return 'JD'+p(d.getDate())+p(d.getMonth()+1)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
@@ -36,22 +37,27 @@ function veForm(){
   }
   var hang=tienHang(), ship=phiShip();
   $('#trang').innerHTML='<div class="trang-dau"><p class="nhan">Bước cuối</p><h1>Đặt hàng</h1></div>'+
-  '<div class="gio-luoi"><form class="form" id="f" novalidate>'+
+  '<div class="gio-luoi gd-luoi dh"><form class="form gd-form" id="f" novalidate>'+
+    '<fieldset class="gd-khoi"><legend><i>1</i>Người nhận</legend>'+
     '<div class="doi"><div class="o"><label for="ten">Họ và tên</label><input id="ten" name="ten" autocomplete="name" required></div>'+
-    '<div class="o"><label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="numeric" autocomplete="tel" required></div></div>'+
+    '<div class="o"><label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="numeric" autocomplete="tel" required></div></div></fieldset>'+
+    '<fieldset class="gd-khoi"><legend><i>2</i>Giao tới</legend>'+
     '<div class="o"><label for="diaChi">Địa chỉ nhận hàng</label><input id="diaChi" name="diaChi" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" required></div>'+
-    '<div class="o"><label for="ghiChu">Ghi chú (không bắt buộc)</label><textarea id="ghiChu" name="ghiChu" placeholder="Cỡ tay, giờ nhận hàng, lời nhắn…"></textarea></div>'+
-    '<div class="o"><label>Cách thanh toán</label><div class="chon-tt">'+
+    '<div class="o"><label for="ghiChu">Ghi chú (không bắt buộc)</label><textarea id="ghiChu" name="ghiChu" placeholder="Cỡ tay, giờ nhận hàng, lời nhắn…"></textarea></div></fieldset>'+
+    '<fieldset class="gd-khoi"><legend><i>3</i>Thanh toán</legend>'+
+    '<div class="gd-tt-chon"><div class="chon-tt">'+
       (function(){ var D=CH.datHang||{}, co=D.cod!==false, ck=D.chuyenKhoan!==false; if(!co&&!ck) co=true;
         return (co?'<label><input type="radio" name="tt" value="cod" checked><span><b>Nhận hàng rồi trả tiền (COD)</b><small>'+e(D.chuCod||'')+'</small></span></label>':'')+
           (ck?'<label><input type="radio" name="tt" value="ck"'+(co?'':' checked')+'><span><b>Chuyển khoản trước</b><small>'+e(D.chuChuyenKhoan||'')+'</small></span></label>':'') })()+
-    '</div></div>'+
+    '</div></div></fieldset>'+
     '<p class="loi" id="loi" hidden></p>'+
-    '<button class="nut dac rong" type="submit">Xác nhận đặt hàng</button>'+
+    '<button class="nut dac rong gd-xn" type="submit">Xác nhận đặt hàng<span>'+gia(hang+ship)+'</span></button>'+
+    '<p class="gd-ghi">Cửa hàng sẽ gọi xác nhận trước khi gửi hàng.</p>'+
   '</form>'+
-  '<aside class="tom-tat"><h3>Đơn của bạn</h3>'+
-    ds.map(function(m){return '<div class="dong"><span>'+e(m.x.ten)+' × '+m.sl+'</span><span>'+gia(m.x.gia*m.sl)+'</span></div>'}).join('')+
-    '<div class="dong" style="border-top:1px solid var(--vien);margin-top:8px;padding-top:14px"><span>Giao hàng</span><span>'+(ship?gia(ship):'Miễn phí')+'</span></div>'+
+  '<aside class="tom-tat gd-tom"><h3>Đơn của bạn <small>'+demGio()+' món</small></h3>'+
+    '<div class="gd-mon-ds">'+ds.map(function(m){return '<div class="gd-mon-nho"><span class="a"><img src="'+anh(m.x.anh[0],160)+'" alt="" referrerpolicy="no-referrer"><i>'+m.sl+'</i></span><b>'+e(m.x.ten)+'</b><span>'+gia(m.x.gia*m.sl)+'</span></div>'}).join('')+'</div>'+
+    '<div class="dong"><span>Tiền hàng</span><span>'+gia(hang)+'</span></div>'+
+    '<div class="dong"><span>Giao hàng</span><span>'+(ship?gia(ship):'Miễn phí')+'</span></div>'+
     '<div class="dong tong"><span>Tổng</span><span>'+gia(hang+ship)+'</span></div>'+
     '<p style="margin:16px 0 0"><a class="gio-xoa" href="gio-hang.html">Sửa giỏ hàng</a></p>'+
   '</aside></div>';
@@ -62,11 +68,12 @@ function veForm(){
   $('#f').onsubmit=function(ev){
     ev.preventDefault();
     var f=this, loi=$('#loi'), sdt=f.sdt.value.replace(/[\s.\-]/g,'');
-    var l='';
-    if(f.ten.value.trim().length<2) l='Bạn điền giúp họ tên nhé.';
-    else if(!/^(0|\+84)\d{9,10}$/.test(sdt)) l='Số điện thoại chưa đúng, bạn xem lại giúp.';
-    else if(f.diaChi.value.trim().length<8) l='Bạn điền đầy đủ địa chỉ nhận hàng nhé.';
-    if(l){loi.textContent=l; loi.hidden=false; return}
+    var l='', sai=null;
+    if(f.ten.value.trim().length<2){l='Bạn điền giúp họ tên nhé.'; sai=f.ten}
+    else if(!/^(0|\+84)\d{9,10}$/.test(sdt)){l='Số điện thoại chưa đúng, bạn xem lại giúp.'; sai=f.sdt}
+    else if(f.diaChi.value.trim().length<8){l='Bạn điền đầy đủ địa chỉ nhận hàng nhé.'; sai=f.diaChi}
+    $$('.o.sai',f).forEach(function(o){o.classList.remove('sai')});
+    if(l){loi.textContent=l; loi.hidden=false; if(sai){sai.closest('.o').classList.add('sai'); sai.focus(); sai.addEventListener('input',function(){sai.closest('.o').classList.remove('sai'); loi.hidden=true},{once:true})} return}
     var don={email:(window.KHACH&&KHACH.user&&KHACH.user.email)||'',ma:taoMa(),luc:new Date().toISOString(),ten:f.ten.value.trim(),sdt:sdt,diaChi:f.diaChi.value.trim(),ghiChu:f.ghiChu.value.trim(),tt:f.tt.value,
       mon:ds.map(function(m){return {ma:m.x.ma,ten:m.x.ten,gia:m.x.gia||0,sl:m.sl}}),hang:hang,ship:ship,tong:hang+ship};
     try{var cu=JSON.parse(localStorage.getItem(KHOA_DON))||[]; cu.push(don); localStorage.setItem(KHOA_DON,JSON.stringify(cu))}catch(x){}
@@ -90,17 +97,20 @@ function veXong(d){
       '<div class="dong"><span>Nội dung</span><b>'+e(nd)+'</b></div></div>'
       :'<div class="hop-ck"><p style="margin:0">Cửa hàng sẽ gửi thông tin chuyển khoản cho bạn qua Zalo hoặc điện thoại ngay sau khi nhận đơn.</p></div>';
   }
-  $('#trang').innerHTML='<div class="xong">'+
+  $('#trang').innerHTML='<div class="xong gd-xong">'+
+    '<svg class="gd-tich" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M16 27l7 7 13-15"/></svg>'+
     '<p class="nhan">Đã ghi nhận</p><h1>Cảm ơn <em>'+e(d.ten.split(' ').pop())+'</em></h1>'+
-    '<div class="ma-don">'+e(d.ma)+'</div>'+
-    '<p>Bấm một trong các nút dưới để gửi đơn cho cửa hàng. Chúng tôi sẽ gọi xác nhận trước khi gửi hàng.</p>'+
+    '<div class="ma-don"><small>Mã đơn</small>'+e(d.ma)+'</div>'+
+    '<ol class="gd-tiep-theo"><li class="dang"><b>Gửi đơn cho cửa hàng</b><span>Bấm một trong các nút bên dưới.</span></li>'+
+      '<li><b>Cửa hàng gọi xác nhận</b><span>Trước khi gửi hàng.</span></li>'+
+      '<li><b>Nhận hàng</b><span>'+(d.tt==='ck'?'Sau khi cửa hàng nhận được chuyển khoản.':'Mở hộp kiểm tra rồi mới trả tiền.')+'</span></li></ol>'+
     ck+
     '<div class="gui-kenh">'+
       '<button class="nut dac rong" id="gui-zalo" type="button">Sao chép đơn &amp; mở Zalo</button>'+
       (L.messenger?'<a class="nut vien rong" target="_blank" rel="noopener" href="https://m.me/'+e(L.messenger)+'?text='+encodeURIComponent(chu)+'">Gửi đơn qua Messenger</a>':'')+
       '<a class="nut vien rong" href="tel:'+e(L.sdt)+'">Gọi '+e(L.sdt)+'</a>'+
     '</div>'+
-    '<div class="hop-ck"><pre style="white-space:pre-wrap;font:inherit;font-size:.9rem;margin:0">'+e(chu)+'</pre></div>'+
+    '<details class="hop-ck gd-don"><summary>Xem nội dung đơn</summary><pre style="white-space:pre-wrap;font:inherit;font-size:.9rem;margin:14px 0 0">'+e(chu)+'</pre></details>'+
     '<a class="gio-xoa" href="san-pham.html">Tiếp tục xem hàng</a>'+
   '</div>';
   $('#gui-zalo').onclick=function(){

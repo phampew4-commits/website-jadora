@@ -100,10 +100,16 @@ trang('doi-tra.html', 'Đổi trả & bảo hành',
   js(JS_CS))
 
 # ---------------------------------------------------------------- HỎI ĐÁP
+# 29/11/2026: thêm ô tìm trong các câu hỏi, mỗi câu có hình theo khoá icon trong cau-hinh › hoiDap.
 trang('hoi-dap.html', 'Hỏi đáp',
   dau('Hướng dẫn', 'Hỏi <em>đáp</em>', 'Những câu khách hay hỏi nhất. Chưa thấy câu của bạn thì cứ nhắn.') +
-  hai('hoi-dap.html', '<div class="xep" id="hd"></div>' + NHAN_TIN),
-  js("$('#hd').innerHTML=(CH.hoiDap||[]).map(function(h,i){return '<details'+(i?'':' open')+'><summary>'+e(h.hoi||h.q||'')+'</summary><div class=\"noi\"><p>'+e(h.dap||h.a||'')+'</p></div></details>'}).join('');"))
+  hai('hoi-dap.html', '<label class="o-tim hd-tim"><span id="hd-kinh"></span><input id="hd-o" type="search" placeholder="Tìm trong các câu hỏi…" autocomplete="off"></label><p class="hd-dem" id="hd-dem"></p><div class="xep hd-xep" id="hd"></div><div class="hd-khong" id="hd-khong" hidden><b>Chưa có câu nào khớp.</b>Bạn nhắn thẳng cho Jadora, có người thật trả lời.</div>' + NHAN_TIN),
+  js('''var H=window.HINH_NET||{}, HD=CH.hoiDap||[]; $('#hd-kinh').innerHTML=H.kinh||'';
+  $('#hd').innerHTML=HD.map(function(h,i){return '<details'+(i?'':' open')+' data-tim="'+e(boDau((h.hoi||h.q||'')+' '+(h.dap||h.a||'')))+'"><summary>'+(H[h.icon]||H.nhan||'')+'<span>'+e(h.hoi||h.q||'')+'</span></summary><div class="noi"><p>'+e(h.dap||h.a||'')+'</p></div></details>'}).join('');
+  function loc(){ var t=boDau($('#hd-o').value.trim()), n=0; $$('#hd details').forEach(function(d){var co=!t||d.dataset.tim.indexOf(t)>=0; d.hidden=!co; if(co) n++});
+    $('#hd-dem').textContent=t? n+' / '+HD.length+' câu khớp' : HD.length+' câu hỏi'; $('#hd-khong').hidden=!!n }
+  $('#hd-o').oninput=loc; loc();'''),
+  '<link rel="stylesheet" href="css/phu.css?v=1">\n<script src="js/hinh.js?v=1"></script>\n')
 
 # ---------------------------------------------------------------- ĐO CỠ TAY & CỠ NHẪN
 THUOC = ''.join('<line x1="%d" y1="0" x2="%d" y2="%d"/>' % (x, x, 12 if i % 5 == 0 else 7) for i, x in enumerate(range(0, 241, 8)))
@@ -152,6 +158,7 @@ trang('do-co-tay.html', 'Đo cỡ tay & cỡ nhẫn',
       <p id="dc-kq"></p></div>
     <div class="tr-nut"><a class="nut toi" href="tu-thiet-ke.html" id="dc-tk">Thử phối chuỗi với cỡ này</a></div>
   </div></div>
+<div data-lw-vua></div>
 </section>
 
 <section class="dc-o" data-o="vong">
@@ -230,7 +237,9 @@ trang('cam-nhan.html', 'Cảm nhận khách hàng',
   js('''
   var ds=CH.camNhan||[];
   $('#cn').innerHTML=ds.length? '<div class="tr-cn">'+ds.map(function(c){return '<figure class="len"><blockquote>'+e(c.chu||'')+'</blockquote><figcaption>'+e(c.ten||'Khách hàng')+(c.mon?' · '+e(c.mon):'')+'</figcaption></figure>'}).join('')+'</div>'
-    : '<div class="tr-sap"><p class="nhan">Chưa có cảm nhận</p><h2>Trang này đang <em>chờ những dòng đầu tiên</em></h2><p>Jadora không tự viết cảm nhận. Khi có khách gửi nhận xét thật, chúng tôi sẽ đăng ở đây.</p><div class="tr-nut"><a class="nut vien" href="san-pham.html">Xem sản phẩm</a></div></div>';'''))
+    : '<div class="tr-sap"><p class="nhan">Chưa có cảm nhận</p><h2>Trang này đang <em>chờ những dòng đầu tiên</em></h2><p>Jadora không tự viết cảm nhận. Khi có khách gửi nhận xét thật, chúng tôi sẽ đăng ở đây.</p><div class="tr-nut"><a class="nut vien" href="san-pham.html">Xem sản phẩm</a></div></div>'+
+      '<div class="cnk-cach"><h2>Bạn đã mua ở Jadora? <em>Gửi cảm nhận</em></h2><ol class="tr-buoc"><li><div><b>Mở trang của món bạn đã mua</b>Tìm theo tên hoặc mã món ở trang Sản phẩm.</div></li><li><div><b>Bấm “Viết cảm nhận”</b>Chấm sao và viết vài dòng về món bạn nhận được.</div></li><li><div><b>Gửi cho cửa hàng</b>Cảm nhận được gửi qua Zalo hoặc Messenger và chỉ hiện trên web sau khi cửa hàng duyệt.</div></li></ol><div class="tr-nut"><a class="nut toi" href="san-pham.html">Tìm món đã mua</a></div></div>';'''),
+  '<link rel="stylesheet" href="css/phu.css?v=1">\n')
 
 # ---------------------------------------------------------------- ĐỒ THỦ CÔNG
 trang('thu-cong.html', 'Đồ thủ công',
@@ -238,34 +247,74 @@ trang('thu-cong.html', 'Đồ thủ công',
   '<div class="bb"><div class="tr-sap len"><p class="nhan">Đang chuẩn bị</p><h2>Một dòng đồ <em>làm tay</em></h2><p>Bên cạnh phỉ thuý, Jadora đang chuẩn bị các món làm tay. Khi có món đầu tiên, trang này sẽ mở.</p><div class="tr-nut"><a class="nut vien" data-zalo href="lien-he.html">Nhắn để được báo khi mở</a></div></div></div>')
 
 # ---------------------------------------------------------------- QUÀ TẶNG
+# 29/11/2026: mỗi mức ngân sách có ảnh một món trong mức đó; thêm hàng lọc theo loại và dòng "Đang xem … / … món".
 trang('qua-tang.html', 'Quà tặng',
   dau('Quà tặng', 'Chọn quà <em>theo ngân sách</em>', 'Chọn một mức giá, Jadora lọc ra các món đang có.') +
-  '<div class="bb" style="padding-bottom:clamp(70px,9vw,120px)"><div class="qt-muc" id="qt-muc"></div><div class="luoi sat" id="qt-luoi"></div><p class="tr-nut" style="justify-content:center;margin-top:34px"><button class="nut vien" id="qt-them" type="button">Xem thêm</button></p></div>',
+  '<div class="bb" style="padding-bottom:clamp(70px,9vw,120px)"><div class="qt-muc qt2" id="qt-muc"></div><div class="qt-thanh"><div class="qt-loai" id="qt-loai"></div><select class="sx" id="qt-sx" aria-label="Sắp xếp"><option value="tang">Giá thấp → cao</option><option value="giam">Giá cao → thấp</option><option value="moi">Mới nhất</option></select></div><div class="luoi sat" id="qt-luoi"></div><div class="spt-them" id="qt-khoi"><p id="qt-da"></p><div class="spt-vach"><i id="qt-vach"></i></div><button class="nut vien" id="qt-them" type="button">Xem thêm</button></div></div>',
   js('''
-  var MUC=[['Dưới 500k',0,5e5],['500k – 1 triệu',5e5,1e6],['1 – 3 triệu',1e6,3e6],['Trên 3 triệu',3e6,1e12]], im=1, hien=0;
-  function loc(i){return DS.filter(function(x){return x.gia>=MUC[i][1]&&x.gia<MUC[i][2]}).sort(function(a,b){return a.gia-b.gia})}
-  $('#qt-muc').innerHTML=MUC.map(function(m,i){return '<button type="button" data-i="'+i+'"><b>'+m[0]+'</b><span>'+loc(i).length+' món</span></button>'}).join('');
-  function ve(lai){ var ds=loc(im); if(lai){hien=0; $('#qt-luoi').innerHTML=''}
-    $('#qt-luoi').insertAdjacentHTML('beforeend',ds.slice(hien,hien+12).map(theSp).join('')); hien+=12;
-    $('#qt-them').style.display=hien<ds.length?'':'none';
+  var MUC=[['Dưới 500k',0,5e5],['500k – 1 triệu',5e5,1e6],['1 – 3 triệu',1e6,3e6],['3 – 10 triệu',3e6,1e7],['Trên 10 triệu',1e7,1e12]], im=2, hien=0, loai='tat', sx='tang';
+  var q0=new URLSearchParams(location.search); if(MUC[+q0.get('muc')]&&q0.get('muc')!==null) im=+q0.get('muc');
+  function trongMuc(i){return DS.filter(function(x){return x.gia>=MUC[i][1]&&x.gia<MUC[i][2]})}
+  function loc(){ var ds=trongMuc(im).filter(function(x){return loai==='tat'||x.loai===loai});
+    if(sx==='moi') ds.sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)}); else ds.sort(function(a,b){return sx==='tang'?a.gia-b.gia:b.gia-a.gia}); return ds }
+  $('#qt-muc').innerHTML=MUC.map(function(m,i){ var ds=trongMuc(i), dai=ds.filter(function(x){return x.anh&&x.anh.length}).sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)})[0];
+    return '<button type="button" data-i="'+i+'"'+(ds.length?'':' disabled')+'>'+(dai?'<img src="'+anh(dai.anh[0],240)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="rong"></span>')+'<span><b>'+m[0]+'</b><small>'+ds.length+' món</small></span></button>'}).join('');
+  function veLoai(){ var ds=trongMuc(im), co=THU_TU.filter(function(k){return ds.some(function(x){return x.loai===k})}); if(co.indexOf(loai)<0) loai='tat';
+    $('#qt-loai').innerHTML=[['tat','Tất cả',ds.length]].concat(co.map(function(k){return [k,LOAI[k].ngan,ds.filter(function(x){return x.loai===k}).length]})).map(function(c){return '<button type="button" data-k="'+c[0]+'"'+(c[0]===loai?' class="chon"':'')+'>'+c[1]+' <small>'+c[2]+'</small></button>'}).join('') }
+  function ve(lai){ var ds=loc(); if(lai){hien=0; $('#qt-luoi').innerHTML=''; veLoai(); history.replaceState(null,'','qua-tang.html?muc='+im)}
+    $('#qt-luoi').insertAdjacentHTML('beforeend',ds.slice(hien,hien+12).map(theSp).join('')); hien=Math.min(ds.length,hien+12);
+    $('#qt-them').style.display=hien<ds.length?'':'none'; $('#qt-da').textContent='Đang xem '+hien+' / '+ds.length+' món'; $('#qt-vach').style.width=(ds.length?hien/ds.length*100:0)+'%';
     $$('#qt-muc button').forEach(function(b){b.classList.toggle('chon',+b.dataset.i===im)}) }
-  $('#qt-muc').onclick=function(ev){var b=ev.target.closest('button'); if(b){im=+b.dataset.i; ve(true)}};
-  $('#qt-them').onclick=function(){ve(false)}; ve(true);'''))
+  $('#qt-muc').onclick=function(ev){var b=ev.target.closest('button'); if(b&&!b.disabled){im=+b.dataset.i; ve(true)}};
+  $('#qt-loai').onclick=function(ev){var b=ev.target.closest('button'); if(b){loai=b.dataset.k; ve(true)}};
+  $('#qt-sx').onchange=function(){sx=this.value; ve(true)};
+  $('#qt-them').onclick=function(){ve(false)}; ve(true);'''),
+  '<link rel="stylesheet" href="css/san-pham.css?v=1">\n<link rel="stylesheet" href="css/phu.css?v=1">\n')
 
 # ---------------------------------------------------------------- BỘ SƯU TẬP (trang riêng từng dòng)
+# Bố cục 28/11/2026: ảnh bìa → (vòng ảnh 3D do js/nhom4.js chèn) → hàng chuyển bộ → thanh công cụ dính → [cột lọc | lưới].
+# Phần lọc + lưới dùng chung với trang Sản phẩm: js/san-pham.js + css/san-pham.css.
 trang('bo-suu-tap.html', 'Bộ sưu tập',
-  '<section class="bst-bia" id="bst-bia"></section><div class="bb" style="padding-bottom:clamp(70px,9vw,120px)"><div class="bst-thanh"><nav class="bst-dong" id="bst-dong"></nav><select id="bst-xep" class="xep-chon" aria-label="Sắp xếp"><option value="moi">Mới nhất</option><option value="re">Giá thấp trước</option><option value="mac">Giá cao trước</option></select></div><div class="luoi sat" id="bst-luoi"></div><p class="tr-nut" style="justify-content:center;margin-top:34px"><button class="nut vien" id="bst-them" type="button">Xem thêm</button></p></div>',
+  '''<section class="bst-bia" id="bst-bia"></section>
+<div class="bb spt bst-than">
+  <nav class="bst-dong" id="bst-dong" aria-label="Các bộ sưu tập"></nav>
+  <div class="spt-thanh">
+    <button type="button" class="spt-nutloc" id="mo-loc" aria-expanded="true" aria-controls="bo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Bộ lọc</span><i id="so-loc" hidden></i></button>
+    <div class="spt-dangloc" id="dang-loc"></div>
+    <p class="dem" id="dem"></p>
+    <div class="spt-phai">
+      <select class="sx" id="sx" aria-label="Sắp xếp"><option value="moi">Mới nhất</option><option value="tang">Giá thấp → cao</option><option value="giam">Giá cao → thấp</option></select>
+      <div class="spt-cot" id="cot" role="group" aria-label="Cỡ ô lưới">
+        <button type="button" data-mat="thua" aria-label="Ô lớn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+        <button type="button" data-mat="day" aria-label="Ô nhỏ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="spt-than" id="than">
+    <aside class="spt-loc" id="bo-loc" aria-label="Bộ lọc">
+      <div class="spt-loc-hop" data-lenis-prevent>
+        <div class="spt-loc-dau"><b>Bộ lọc</b><button type="button" class="spt-loc-dong" aria-label="Đóng">✕</button></div>
+        <div class="spt-loc-than" id="nhom-loc"></div>
+        <div class="spt-loc-chan"><button type="button" class="nut vien" id="xoa-loc">Xoá lọc</button><button type="button" class="nut dac" id="xem-kq">Xem</button></div>
+      </div>
+    </aside>
+    <div class="spt-kq">
+      <div class="luoi sat" id="luoi"></div>
+      <div class="spt-trong" id="trong" hidden></div>
+      <div class="spt-them" id="khoi-them"><p id="da-xem"></p><div class="spt-vach"><i id="vach"></i></div><button class="nut vien" id="them" type="button">Xem thêm</button></div>
+    </div>
+  </div>
+</div>''',
   js('''
   var MO={chuoi:'Chuỗi ngọc phối charm vàng 18K. Mỗi chuỗi một mã, ảnh của đúng chuỗi bạn nhận.',charm:'Charm vàng 18K và charm ngọc để gắn thêm vào chuỗi.',tron:'Chuỗi ngọc trơn — nền để bạn tự phối charm.',matday:'Mặt dây ngọc.',nhan:'Nhẫn ngọc.',khuyen:'Khuyên tai ngọc.'};
   var co=THU_TU.filter(function(k){return DS.some(function(x){return x.loai===k})}), k=new URLSearchParams(location.search).get('loai'); if(co.indexOf(k)<0) k=co[0];
-  var ds=DS.filter(function(x){return x.loai===k}), hien=0, xep='moi';
+  var ds=DS.filter(function(x){return x.loai===k});
   document.title=LOAI[k].ten+' · Jadora';
   var bia=ds.filter(function(x){return x.anh&&x.anh.length})[0];
   $('#bst-bia').innerHTML=(bia?'<img src="'+anh(bia.anh[1]||bia.anh[0],1600)+'" alt="" referrerpolicy="no-referrer">':'')+'<div class="bb"><p class="nhan">Bộ sưu tập · '+ds.length+' món</p><h1>'+e(LOAI[k].ten)+'</h1><p>'+e(MO[k]||'')+'</p></div>';
   $('#bst-dong').innerHTML=co.map(function(c){return '<a'+(c===k?' class="chon"':'')+' href="bo-suu-tap.html?loai='+c+'">'+LOAI[c].ngan+'</a>'}).join('')+(k==='chuoi'||k==='tron'||k==='charm'?'<a href="tu-thiet-ke.html">Tự thiết kế →</a>':'');
-  function ve(lai){ var r=ds.slice(); if(xep==='re') r.sort(function(a,b){return a.gia-b.gia}); else if(xep==='mac') r.sort(function(a,b){return b.gia-a.gia}); else r.sort(function(a,b){return ngaySo(b.ngay)-ngaySo(a.ngay)});
-    if(lai){hien=0; $('#bst-luoi').innerHTML=''} $('#bst-luoi').insertAdjacentHTML('beforeend',r.slice(hien,hien+16).map(theSp).join('')); hien+=16; $('#bst-them').style.display=hien<r.length?'':'none' }
-  $('#bst-xep').onchange=function(){xep=this.value; ve(true)}; $('#bst-them').onclick=function(){ve(false)}; ve(true);'''))
+  trangLuoi({loai:k, trang:'bo-suu-tap.html'});'''),
+  '<link rel="stylesheet" href="css/san-pham.css?v=1">\n<script src="js/san-pham.js?v=1"></script>\n')
 
 # ---------------------------------------------------------------- 404
 trang('404.html', 'Không tìm thấy trang',
@@ -392,5 +441,7 @@ khoiDong(function(){
 
 for file, (ten, than, js_, css) in TRANG.items():
     s = KHUNG.replace('@TEN@', ten).replace('@CSS@', css).replace('@THAN@', than).replace('@JS@', js_.strip())
+    if file == 'do-co-tay.html':   # trang này dùng thêm js/lucian-web.js (ô thử cỡ vừa tay) — trước đây vá tay vào file html nên sinh lại là mất
+        s = s.replace('</body>', '<script src="js/lucian-web.js?v=1"></script>\n</body>')
     open(os.path.join(GOC, file), 'w', encoding='utf-8').write(s)
     print('đã ghi', file)

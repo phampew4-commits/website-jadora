@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chi tiết sản phẩm · Jadora</title>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
-<link rel="stylesheet" href="css/chi-tiet.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/chi-tiet.css?v=261129084303">
 </head>
 <body>
 <div id="dau"></div>
@@ -19,6 +19,7 @@
   <section class="ct-buoc" id="buoc-lam"></section>
   <section class="bb ct-cn" id="cam-nhan"></section>
   <section class="bb ct-goi" id="goi-y"></section>
+  <section class="bb ct-goi" id="gan-day"></section>
 </main>
 
 <div class="ct-dinh" id="dinh"></div>
@@ -26,10 +27,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
 <script>
 var sl=1, iAnh=0;
 khoiDong(function(){
@@ -55,23 +56,34 @@ khoiDong(function(){
   var loiNhan='Mình muốn hỏi về món: '+x.ten+' (mã '+x.ma+') - '+gia(x.gia);
   var th=docThich();
 
+  /* hình nét mảnh cho dòng lưu ý và các cam kết (khoá icon lấy từ cau-hinh › camKet) */
+  function hinh(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
+  var HINH={khien:hinh('<path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6l7-3z"/><path d="M9 12l2.200 2.200L15.500 10"/>'),
+    hop:hinh('<path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4M12 12v8"/>'),
+    xe:hinh('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="17.500" cy="17.500" r="1.800"/>'),
+    tay:hinh('<path d="M4 12l4 4 3-2 3 3 6-6"/><path d="M3 8l5-3 4 2 4-2 5 3"/>'),
+    thuoc:hinh('<path d="M3 15L15 3l6 6L9 21l-6-6z"/><path d="M7.500 12.500l1.500 1.500M10.500 9.500l1.500 1.500M13.500 6.500l1.500 1.500"/>')};
+  var doCo=x.loai==='nhan'?['do-co-tay.html#nhan','Xem cách đo cỡ nhẫn']:(x.loai==='chuoi'||x.loai==='tron')?['do-co-tay.html#chuoi','Xem cách đo cổ tay']:null;
+
   function muc(td,tom,noi,mo){return '<details'+(mo?' open':'')+'><summary><span>'+td+'</span>'+(tom?'<small>'+tom+'</small>':'')+'</summary><div class="noi">'+noi+'</div></details>'}
   var chiTiet=(x.ct||[]).length? '<ul>'+x.ct.map(function(c){return '<li>'+e(c)+'</li>'}).join('')+'</ul>'
     : '<ul><li>Loại: '+e(loai.ten)+'</li><li>Mã món: '+e(x.ma)+'</li>'+(x.ngay?'<li>Lên kệ: '+e(x.ngay.split(' ')[0])+'</li>':'')+'</ul>';
 
   $('#ct').innerHTML='<div class="ct2">'+
-    '<div class="ct2-anh">'+
+    '<div class="ct2-anh"><div class="ct2-bo'+(x.anh.length>1?'':' mot')+'">'+
       '<div class="ct2-lon"><button type="button" class="ct2-khung" id="khung" aria-label="Phóng to ảnh"><img id="anh-lon" src="'+anh(x.anh[0],1600)+'" alt="'+e(x.ten)+'" fetchpriority="high" referrerpolicy="no-referrer"></button>'+
         (x.anh.length>1?'<button class="mt mt-truoc" type="button" data-d="-1" aria-label="Ảnh trước">←</button><button class="mt mt-sau" type="button" data-d="1" aria-label="Ảnh sau">→</button><span class="ct2-dem" id="dem-anh"></span>':'')+'</div>'+
       (x.anh.length>1?'<div class="ct2-nho">'+x.anh.map(function(a,i){return '<button type="button" data-i="'+i+'"'+(i?'':' class="chon"')+' aria-label="Ảnh '+(i+1)+'"><img src="'+anh(a,400)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'}).join('')+'</div>':'')+
+      '</div>'+
       '<figure class="ct2-loi"><blockquote>“Ảnh bạn đang xem là ảnh chụp của đúng món này, không phải ảnh mẫu.”</blockquote><figcaption>'+e((CH.thuongHieu||{}).ten||'')+'</figcaption></figure>'+
     '</div>'+
     '<div class="ct2-tt"><div class="ct2-dinh">'+
       '<p class="ct2-nhan">'+(laMoi?'<span class="the-moi">Mới về</span>':'')+'<a href="san-pham.html?loai='+x.loai+'">'+e(loai.ten)+'</a></p>'+
       '<h1>'+e(x.ten)+'</h1>'+
-      '<button class="ct2-luu'+(th[x.ma]?' bat':'')+'" type="button" data-thich="'+e(x.ma)+'">'+BT.thich+'<span>Lưu lại</span></button>'+
       '<p class="ct2-mot">'+e(motDong)+'</p>'+
-      '<div class="ct2-gia">'+gia(x.gia)+'</div>'+
+      '<div class="ct2-hang-gia"><div class="ct2-gia">'+gia(x.gia)+'</div>'+
+        '<div class="ct2-phu"><button class="ct2-luu'+(th[x.ma]?' bat':'')+'" type="button" data-thich="'+e(x.ma)+'">'+BT.thich+'<span>Lưu lại</span></button>'+
+        '<button class="ct2-luu ct2-chep" type="button" id="chep"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></svg><span>Chép link</span></button></div></div>'+
       '<p class="ct2-tt-hang"><i></i>'+e(x.tt||'Còn hàng')+' · Mã '+e(x.ma)+'</p>'+
       (tp.length?'<div class="ct2-tp"><p class="ct2-nho-td">Trên món này có</p><div class="ct2-vien">'+tp.map(function(t){
           return t.sp?'<a href="'+linkSp(t.sp)+'" title="Xem charm này"><img src="'+anh(t.sp.anh[0],200)+'" alt="" loading="lazy" referrerpolicy="no-referrer">'+e(t.chu)+'</a>':'<span>'+e(t.chu)+'</span>'}).join('')+'</div>'+
@@ -79,12 +91,15 @@ khoiDong(function(){
       '<div class="ct2-mua"><div class="so-luong"><button type="button" id="tru" aria-label="Bớt">−</button><span id="sl">1</span><button type="button" id="cong" aria-label="Thêm">+</button></div>'+
         '<button class="nut dac" id="them" type="button">Thêm vào giỏ</button></div>'+
       '<a class="nut phu rong" id="mua" href="dat-hang.html">Mua ngay</a>'+
-      '<ul class="ct2-cam">'+(CH.camKet||[]).map(function(c){return '<li>'+e(c.chu)+'</li>'}).join('')+'</ul>'+
+      '<ul class="ct2-luuy">'+
+        (x.gia?'<li>'+HINH.xe+'<span>'+(x.gia>=(V.mienPhiTu||0)?'Món này được <b>miễn phí giao hàng</b> toàn quốc.':'Phí giao hàng '+gia(V.phi||0)+'. Miễn phí cho đơn từ '+gia(V.mienPhiTu||0)+'.')+'</span></li>':'')+
+        (doCo?'<li>'+HINH.thuoc+'<span>Chưa biết cỡ? <a href="'+doCo[0]+'">'+doCo[1]+'</a></span></li>':'')+
+      '</ul>'+
+      '<ul class="ct2-cam">'+(CH.camKet||[]).map(function(c){return '<li>'+(HINH[c.icon]||HINH.khien)+'<span>'+e(c.chu)+'</span></li>'}).join('')+'</ul>'+
       '<p class="ct2-hoi">Cần xem thêm ảnh hay video món này? <a target="_blank" rel="noopener" href="https://zalo.me/'+e(L.zalo||L.sdt)+'">Nhắn Zalo</a>'+
         (L.messenger?' · <a target="_blank" rel="noopener" href="https://m.me/'+e(L.messenger)+'?text='+encodeURIComponent(loiNhan)+'">Messenger</a>':'')+'</p>'+
       '<div class="ct2-xep">'+
         muc('Chi tiết',(x.ct||[]).length?x.ct.length+' mục':'Mã '+e(x.ma),chiTiet,true)+
-        (tp.length?muc('Đi kèm',tp.length+' chi tiết','<ul>'+tp.map(function(t){return '<li>'+e(t.chu)+'</li>'}).join('')+'</ul>'):'')+
         muc('Giao hàng &amp; kiểm hàng','2–5 ngày','<ul><li>'+e(V.ghiChu||'')+'.</li><li>Miền Bắc 2–3 ngày, miền Trung và miền Nam 3–5 ngày.</li><li>Món hàng được quay video trước khi gửi.</li><li>Được mở hộp kiểm tra trước khi thanh toán.</li></ul>')+
         muc('Đổi trả','Trong 1 ngày','<ul><li>Đổi trong 1 ngày kể từ khi nhận nếu món không đúng mô tả, khác ảnh hoặc lỗi do vận chuyển.</li><li>Cửa hàng chịu phí ship hai chiều trong trường hợp trên.</li></ul>')+
         (/vàng|18k|14k|10k/i.test(x.ten+' '+(x.tp||[]).join(' '))?muc('Lưu ý về charm vàng','','<ul><li>Charm vàng là charm trang sức, không phải vàng tích sản.</li></ul>'):'')+
@@ -110,6 +125,15 @@ khoiDong(function(){
       lon.querySelector('.ct2-khung').insertAdjacentHTML('beforeend','<video src="'+VIDEO[x.ma].replace('video/sp/','video/goc/')+'" autoplay muted loop playsinline controls></video>');
       this.textContent='✕ Tắt video'};
   },200);
+  $('#chep').onclick=function(){var b=this, lk=location.origin+location.pathname+'?ma='+encodeURIComponent(x.ma);
+    var xong=function(){bao('Đã chép link món này'); b.classList.add('bat'); setTimeout(function(){b.classList.remove('bat')},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(lk).then(xong,function(){prompt('Link món này',lk)}); else prompt('Link món này',lk)};
+  /* vuốt ngang trên ảnh lớn để đổi ảnh (màn cảm ứng) */
+  (function(){ if(x.anh.length<2) return; var k=$('#khung'), x0=null, y0=0, daVuot=false;
+    k.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX; y0=ev.touches[0].clientY; daVuot=false},{passive:true});
+    k.addEventListener('touchend',function(ev){ if(x0==null) return; var dx=ev.changedTouches[0].clientX-x0, dy=ev.changedTouches[0].clientY-y0; x0=null;
+      if(Math.abs(dx)>44 && Math.abs(dx)>Math.abs(dy)*1.4){daVuot=true; doiAnh(iAnh+(dx<0?1:-1))} },{passive:true});
+    k.addEventListener('click',function(ev){ if(daVuot){ev.stopImmediatePropagation(); ev.preventDefault(); daVuot=false} },true); })();
   var phong=$('#phong-to');
   $('#khung').onclick=function(){if(this.querySelector('video')) return; phong.querySelector('img').src=anh(x.anh[iAnh],1600); phong.classList.add('mo'); document.documentElement.classList.add('khoa-cuon')};
   phong.onclick=function(){phong.classList.remove('mo'); document.documentElement.classList.remove('khoa-cuon')};
@@ -144,7 +168,7 @@ khoiDong(function(){
     var tb=duyet.length? duyet.reduce(function(t,c){return t+(+c.sao||5)},0)/duyet.length : 0;
     var hs={}; try{hs=JSON.parse(localStorage.getItem('jadora_ho_so'))||{}}catch(e2){}
     var tenSan=(window.KHACH&&KHACH.user&&KHACH.user.displayName)||hs.ten||'';
-    $('#cam-nhan').innerHTML='<div class="cn-luoi">'+
+    $('#cam-nhan').innerHTML='<div class="cn-luoi'+(duyet.length||cuaToi?'':' rong')+'">'+
       '<div class="cn-trai"><p class="nhan">Cảm nhận</p><h2>Khách nói gì <em>về món này</em></h2>'+
         (duyet.length?'<p class="cn-tb"><b>'+tb.toLocaleString('vi-VN',{maximumFractionDigits:1})+'</b>'+sao(Math.round(tb))+'<span>'+duyet.length+' cảm nhận</span></p>'
           :'<p class="cn-rong">Món này chưa có cảm nhận nào. Nếu bạn đã mua, hãy là người đầu tiên chia sẻ.</p>')+
@@ -191,9 +215,15 @@ khoiDong(function(){
   them(coCharm.map(function(t){return t.sp}),2);
   them(DS.filter(function(y){return y.loai===x.loai}).sort(function(a,b){return Math.abs((a.gia||0)-(x.gia||0))-Math.abs((b.gia||0)-(x.gia||0))}),4-goi.length);
   if(goi.length) $('#goi-y').innerHTML='<div class="dau-khoi len"><h2>Hợp <em>đeo cùng</em></h2></div><div class="luoi">'+goi.slice(0,4).map(theSp).join('')+'</div>';
+
+  /* vừa xem gần đây: lưu tối đa 12 mã trên máy khách, hiện 4 món gần nhất (trừ món đang xem và các món đã gợi ý ở trên) */
+  var KHOA_XEM='jadora_da_xem', daXem=[]; try{daXem=JSON.parse(localStorage.getItem(KHOA_XEM))||[]}catch(e4){}
+  var ganDay=daXem.filter(function(m){return m!==x.ma&&!daCo[m]}).map(timSp).filter(Boolean).slice(0,4);
+  if(ganDay.length) $('#gan-day').innerHTML='<div class="dau-khoi len"><h2>Vừa xem <em>gần đây</em></h2></div><div class="luoi">'+ganDay.map(theSp).join('')+'</div>';
+  try{localStorage.setItem(KHOA_XEM,JSON.stringify([x.ma].concat(daXem.filter(function(m){return m!==x.ma})).slice(0,12)))}catch(e5){}
   if(window.theoDoiLen) theoDoiLen();
 });
 </script>
-<script src="js/lucian-web.js?v=241126"></script>
+<script src="js/lucian-web.js?v=261129084303"></script>
 </body>
 </html>

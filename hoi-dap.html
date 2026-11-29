@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hỏi đáp · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261123163716">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261123163716">
-<link rel="stylesheet" href="css/dau.css?v=261123163716">
-<link rel="stylesheet" href="css/trang.css?v=261123163716">
+<link rel="stylesheet" href="css/style.css?v=261129084303">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
+<link rel="stylesheet" href="css/dau.css?v=261129084303">
+<link rel="stylesheet" href="css/trang.css?v=261129084303">
+<link rel="stylesheet" href="css/phu.css?v=261129084303">
+<script src="js/hinh.js?v=261129084303"></script>
 </head>
 <body>
 <div id="dau"></div>
 
 <main>
-<div class="bb tr-dau"><p class="nhan">Hướng dẫn</p><h1>Hỏi <em>đáp</em></h1><p class="tr-mo">Những câu khách hay hỏi nhất. Chưa thấy câu của bạn thì cứ nhắn.</p></div><div class="bb tr-hai"><aside class="tr-ben"><div><b>Hướng dẫn</b><a href="do-co-tay.html">Đo cỡ tay & cỡ nhẫn</a><a href="bao-quan.html">Bảo quản ngọc</a><a href="kien-thuc.html">Kiến thức về ngọc</a><a class="chon" href="hoi-dap.html">Hỏi đáp</a></div><div><b>Chính sách</b><a href="giao-hang.html">Giao hàng & thanh toán</a><a href="doi-tra.html">Đổi trả & bảo hành</a><a href="tra-cuu-don.html">Tra cứu đơn hàng</a><a href="bao-mat.html">Chính sách bảo mật</a><a href="dieu-khoan.html">Điều khoản sử dụng</a></div></aside><div class="tr-than"><div class="xep" id="hd"></div><div class="tr-nut"><a class="nut toi" data-zalo href="lien-he.html">Nhắn Zalo</a><a class="nut vien" href="lien-he.html">Các kênh liên hệ</a></div></div></div>
+<div class="bb tr-dau"><p class="nhan">Hướng dẫn</p><h1>Hỏi <em>đáp</em></h1><p class="tr-mo">Những câu khách hay hỏi nhất. Chưa thấy câu của bạn thì cứ nhắn.</p></div><div class="bb tr-hai"><aside class="tr-ben"><div><b>Hướng dẫn</b><a href="do-co-tay.html">Đo cỡ tay & cỡ nhẫn</a><a href="bao-quan.html">Bảo quản ngọc</a><a href="kien-thuc.html">Kiến thức về ngọc</a><a class="chon" href="hoi-dap.html">Hỏi đáp</a></div><div><b>Chính sách</b><a href="giao-hang.html">Giao hàng & thanh toán</a><a href="doi-tra.html">Đổi trả & bảo hành</a><a href="tra-cuu-don.html">Tra cứu đơn hàng</a><a href="bao-mat.html">Chính sách bảo mật</a><a href="dieu-khoan.html">Điều khoản sử dụng</a></div></aside><div class="tr-than"><label class="o-tim hd-tim"><span id="hd-kinh"></span><input id="hd-o" type="search" placeholder="Tìm trong các câu hỏi…" autocomplete="off"></label><p class="hd-dem" id="hd-dem"></p><div class="xep hd-xep" id="hd"></div><div class="hd-khong" id="hd-khong" hidden><b>Chưa có câu nào khớp.</b>Bạn nhắn thẳng cho Jadora, có người thật trả lời.</div><div class="tr-nut"><a class="nut toi" data-zalo href="lien-he.html">Nhắn Zalo</a><a class="nut vien" href="lien-he.html">Các kênh liên hệ</a></div></div></div>
 </main>
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261123163716"></script>
-<script src="js/hieu-ung.js?v=261123163716"></script>
-<script src="js/dau.js?v=261123163716"></script>
-<script src="js/khach.js?v=261123163716"></script>
+<script src="js/chung.js?v=261129084303"></script>
+<script src="js/hieu-ung.js?v=261129084303"></script>
+<script src="js/dau.js?v=261129084303"></script>
+<script src="js/khach.js?v=261129084303"></script>
 <script>
-khoiDong(function(){var L=CH.lienHe||{}; $$('[data-zalo]').forEach(function(a){a.href='https://zalo.me/'+(L.zalo||L.sdt); a.target='_blank'; a.rel='noopener'}); $('#hd').innerHTML=(CH.hoiDap||[]).map(function(h,i){return '<details'+(i?'':' open')+'><summary>'+e(h.hoi||h.q||'')+'</summary><div class="noi"><p>'+e(h.dap||h.a||'')+'</p></div></details>'}).join('');});
+khoiDong(function(){var L=CH.lienHe||{}; $$('[data-zalo]').forEach(function(a){a.href='https://zalo.me/'+(L.zalo||L.sdt); a.target='_blank'; a.rel='noopener'}); var H=window.HINH_NET||{}, HD=CH.hoiDap||[]; $('#hd-kinh').innerHTML=H.kinh||'';
+  $('#hd').innerHTML=HD.map(function(h,i){return '<details'+(i?'':' open')+' data-tim="'+e(boDau((h.hoi||h.q||'')+' '+(h.dap||h.a||'')))+'"><summary>'+(H[h.icon]||H.nhan||'')+'<span>'+e(h.hoi||h.q||'')+'</span></summary><div class="noi"><p>'+e(h.dap||h.a||'')+'</p></div></details>'}).join('');
+  function loc(){ var t=boDau($('#hd-o').value.trim()), n=0; $$('#hd details').forEach(function(d){var co=!t||d.dataset.tim.indexOf(t)>=0; d.hidden=!co; if(co) n++});
+    $('#hd-dem').textContent=t? n+' / '+HD.length+' câu khớp' : HD.length+' câu hỏi'; $('#hd-khong').hidden=!!n }
+  $('#hd-o').oninput=loc; loc();});
 </script>
 </body>
 </html>

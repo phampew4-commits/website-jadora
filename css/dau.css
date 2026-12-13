@@ -22,7 +22,7 @@ h1,h2,h3{text-wrap:balance}
 /* ---- thanh chính ---- */
 .dau2{position:sticky;top:0;z-index:60;background:var(--kem);border-bottom:1px solid var(--vien)}
 .dau2-trong{height:var(--cao-dau);display:flex;align-items:center;gap:28px;padding:0 clamp(16px,6vw,80px)}
-.d-logo{font-family:var(--serif);font-size:2rem;line-height:1;letter-spacing:.005em;font-weight:500;background:linear-gradient(90deg,#F2B48C,#C9A26A 55%,#8FA57A);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.d-logo{font-family:var(--serif);font-size:2rem;line-height:1;letter-spacing:.005em;font-weight:500;color:var(--muc);flex:none}
 .d-nav{flex:1;min-width:0;display:flex;justify-content:center}
 .d-nav>ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px;height:var(--cao-dau)}
 .d-nav>ul>li{height:100%;display:flex;align-items:center}

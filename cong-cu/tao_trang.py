@@ -10,6 +10,8 @@ KHUNG = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo-180.png">
 <title>@TEN@ · Jadora</title>
 <link rel="stylesheet" href="css/style.css?v=1">
 <link rel="stylesheet" href="css/hieu-ung.css?v=1">

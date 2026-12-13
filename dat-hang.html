@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo-180.png">
 <title>Đặt hàng · Jadora</title>
-<link rel="stylesheet" href="css/style.css?v=261129084303">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261129084303">
-<link rel="stylesheet" href="css/dau.css?v=261129084303">
-<link rel="stylesheet" href="css/gio-dat.css?v=261129084303">
+<link rel="stylesheet" href="css/style.css?v=261213115037">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261213115037">
+<link rel="stylesheet" href="css/dau.css?v=261213115037">
+<link rel="stylesheet" href="css/gio-dat.css?v=261213115037">
 </head>
 <body>
 <div id="dau"></div>
@@ -16,10 +18,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261129084303"></script>
-<script src="js/hieu-ung.js?v=261129084303"></script>
-<script src="js/dau.js?v=261129084303"></script>
-<script src="js/khach.js?v=261129084303"></script>
+<script src="js/chung.js?v=261213115037"></script>
+<script src="js/hieu-ung.js?v=261213115037"></script>
+<script src="js/dau.js?v=261213115037"></script>
+<script src="js/khach.js?v=261213115037"></script>
 <script>
 var KHOA_DON='jadora_don';
 function taoMa(){var d=new Date();function p(n){return (n<10?'0':'')+n} return 'JD'+p(d.getDate())+p(d.getMonth()+1)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
@@ -98,6 +100,7 @@ function veXong(d){
       :'<div class="hop-ck"><p style="margin:0">Cửa hàng sẽ gửi thông tin chuyển khoản cho bạn qua Zalo hoặc điện thoại ngay sau khi nhận đơn.</p></div>';
   }
   $('#trang').innerHTML='<div class="xong gd-xong">'+
+    '<span class="jd-ky" style="margin:0 0 22px">'+chuTH('a')+'</span>'+
     '<svg class="gd-tich" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M16 27l7 7 13-15"/></svg>'+
     '<p class="nhan">Đã ghi nhận</p><h1>Cảm ơn <em>'+e(d.ten.split(' ').pop())+'</em></h1>'+
     '<div class="ma-don"><small>Mã đơn</small>'+e(d.ma)+'</div>'+

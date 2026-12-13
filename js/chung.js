@@ -61,6 +61,18 @@ document.addEventListener('click',function(ev){
   ev.preventDefault(); ev.stopPropagation(); themGio(b.dataset.ma,1);
 });
 
+/* ---------- chữ thương hiệu: ba kiểu, dùng xen kẽ cho đỡ lặp ----------
+   'b' sao nằm trong chữ o (đầu trang) · 'f' sao giữa nét kẻ, chữ hoa (chân trang) · 'a' sao đậu trên chữ (trang phụ).
+   Chỉ vẽ kiểu khi tên thương hiệu là "Jadora"; đổi tên trong app thì hiện chữ thường. */
+function chuTH(k){
+  var ten=(CH.thuongHieu||{}).ten||'Jadora';
+  if(ten!=='Jadora') return e(ten);
+  var sao='M0,-10Q1,-1 10,0Q1,1 0,10Q-1,1 -10,0Q-1,-1 0,-10Z', mo='<span class="jd jd-'+k+'" role="img" aria-label="Jadora">';
+  if(k==='b') return mo+'<span aria-hidden="true">Jad<svg viewBox="-20 -20 40 40"><circle r="17.4" fill="none" stroke="currentColor" stroke-width="4.8"/><path class="jd-sao" d="M0,-12Q1.44,-1.44 12,0Q1.44,1.44 0,12Q-1.44,1.44 -12,0Q-1.44,-1.44 0,-12Z"/></svg>ra</span></span>';
+  if(k==='f') return mo+'<svg viewBox="-145 -25 290 50" aria-hidden="true"><path d="M-140 0H-34M34 0H140" stroke="currentColor" stroke-width="1.4" fill="none"/><path class="jd-sao" transform="scale(2.2)" d="'+sao+'"/></svg><span aria-hidden="true">JADORA</span></span>';
+  return mo+'<span aria-hidden="true">Jadora</span><svg viewBox="-10 -10 20 20" aria-hidden="true"><path class="jd-sao" d="'+sao+'"/></svg></span>';
+}
+
 /* ---------- header + footer ---------- */
 function veDau(){
   var el=$('#dau'); if(!el) return;
@@ -69,7 +81,7 @@ function veDau(){
   el.innerHTML=
    '<div class="bao">'+e((CH.vanChuyen||{}).ghiChu||'')+'</div>'+
    '<header class="dau'+(el.dataset.trong?' trong':'')+'"><div class="bb dau-trong">'+
-     '<a class="logo" href="index.html">'+e((CH.thuongHieu||{}).ten||'Jadora')+'</a>'+
+     '<a class="logo" href="index.html">'+chuTH('b')+'</a>'+
      '<nav class="menu">'+mn.map(function(m){return '<a href="'+m[0]+'"'+(m[0]===trang?' class="chon"':'')+'>'+m[1]+'</a>'}).join('')+'</nav>'+
      '<div class="cong-cu">'+
        '<a class="gio-nut" href="gio-hang.html">Giỏ <span class="gio-so">0</span></a>'+
@@ -95,7 +107,7 @@ function veChan(){
       (L.messenger?'<a class="nut vien" target="_blank" rel="noopener" href="https://m.me/'+e(L.messenger)+'">Messenger</a>':'')+
       '<a class="nut vien" href="tel:'+e(L.sdt)+'">Gọi '+e(L.sdt)+'</a></div></div></div>'+
     '<div class="chan-luoi">'+
-      '<div><a class="logo" href="index.html">'+e(T.ten||'Jadora')+'</a><p>'+e(T.moTaNgan||'')+'</p>'+
+      '<div><a class="logo" href="index.html">'+chuTH('f')+'</a><p>'+e(T.moTaNgan||'')+'</p>'+
         '<div class="xh">'+xh.map(function(s){return '<a href="'+e(s[1])+'" target="_blank" rel="noopener" aria-label="'+s[0]+'">'+s[2]+'</a>'}).join('')+'</div></div>'+
       '<div><h4>Cửa hàng</h4><ul>'+THU_TU.filter(function(k){return DS.some(function(x){return x.loai===k})}).map(function(k){return '<li><a href="bo-suu-tap.html?loai='+k+'">'+LOAI[k].ten+'</a></li>'}).join('')+
         '<li><a href="tu-thiet-ke.html">Tự thiết kế chuỗi</a></li><li><a href="qua-tang.html">Quà tặng</a></li></ul></div>'+

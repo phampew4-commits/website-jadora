@@ -182,7 +182,7 @@ function veDau() {
   el.innerHTML = dai +
     '<header class="dau2"><div class="dau2-trong">' +
       '<button class="d-nut d-menu" type="button" aria-label="Menu"><span></span><span></span><span></span></button>' +
-      '<a class="d-logo" href="index.html">' + chuTH('b') + '</a>' +
+      '<a class="d-logo" href="index.html" aria-label="Jadora">' + logoTH() + chuTH('b') + '</a>' +
       '<nav class="d-nav"><ul>' + mn.map(function (m) {
         return '<li class="' + (m.xo ? 'co-xo' : '') + '"><a class="d-lk' + (m.trang === trang ? ' chon' : '') + '" href="' + m.lk + '">' + m.ten +
           (m.the ? '<span class="d-the">' + m.the + '</span>' : '') + (m.xo ? BT.xuong : '') + '</a>' + (m.xo || '') + '</li>'; }).join('') + '</ul></nav>' +

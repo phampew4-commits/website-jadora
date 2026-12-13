@@ -61,6 +61,17 @@ document.addEventListener('click',function(ev){
   ev.preventDefault(); ev.stopPropagation(); themGio(b.dataset.ma,1);
 });
 
+/* ---------- logo hình (không chữ): nhành lá, sao mềm, ba sao nhỏ lấp lánh ----------
+   Hình sinh từ bản thiết kế trong thư mục logo-jadora; ba sao nhỏ (.sn) đổi chỗ ngẫu nhiên dọc nửa vòm phải mỗi lần tắt. */
+function logoTH(){return '<svg class="jd-logo" viewBox="-51 -52 104 104" aria-hidden="true"><g fill="none" stroke="var(--jd-la,#587553)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M-14.24,35.23A38,38 0 0,1 -6.6,-37.42"/><path transform="translate(-27.64 26.08) rotate(354.67)" d="M0,0Q3.28,-4.55 0,-9.1Q-3.28,-4.55 0,0M0,0V-5.64"/><path transform="translate(-36 12.16) rotate(303.33)" d="M0,0Q3.45,-4.79 0,-9.58Q-3.45,-4.79 0,0M0,0V-5.94"/><path transform="translate(-37.79 -3.97) rotate(404)" d="M0,0Q3.62,-5.03 0,-10.06Q-3.62,-5.03 0,0M0,0V-6.24"/><path transform="translate(-32.69 -19.38) rotate(352.67)" d="M0,0Q3.79,-5.27 0,-10.54Q-3.79,-5.27 0,0M0,0V-6.54"/><path transform="translate(-21.61 -31.25) rotate(453.33)" d="M0,0Q3.97,-5.51 0,-11.02Q-3.97,-5.51 0,0M0,0V-6.83"/><path transform="translate(-6.6 -37.42) rotate(440)" d="M0,0Q4.35,-6.04 0,-12.08Q-4.35,-6.04 0,0M0,0V-7.49"/></g><path fill="var(--jd-la,#587553)" stroke="var(--jd-la,#587553)" stroke-width="2.7" stroke-linejoin="round" d="M5,-24.65C7.56,-8.75 14.75,-1.56 30.65,1C14.75,3.56 7.56,10.75 5,26.65C2.44,10.75 -4.75,3.56 -20.65,1C-4.75,-1.56 2.44,-8.75 5,-24.65Z"/><g class="sn" data-g="58" transform="translate(36.47 -22.79)"><path class="ll" fill="var(--jd-la,#587553)" stroke="var(--jd-la,#587553)" stroke-width="0.5" stroke-linejoin="round" d="M0,-4.75C0.48,-1.8 1.8,-0.48 4.75,0C1.8,0.48 0.48,1.8 0,4.75C-0.48,1.8 -1.8,0.48 -4.75,0C-1.8,-0.48 -0.48,-1.8 0,-4.75Z"/></g><g class="sn" data-g="128" transform="translate(33.88 26.47)"><path class="ll ll2" fill="var(--jd-cam,#F59178)" stroke="var(--jd-cam,#F59178)" stroke-width="0.38" stroke-linejoin="round" d="M0,-3.61C0.36,-1.37 1.37,-0.36 3.61,0C1.37,0.36 0.36,1.37 0,3.61C-0.36,1.37 -1.37,0.36 -3.61,0C-1.37,-0.36 -0.36,-1.37 0,-3.61Z"/></g><g class="sn" data-g="26" transform="translate(18.85 -38.65)"><path class="ll ll3" fill="var(--jd-cam,#F59178)" stroke="var(--jd-cam,#F59178)" stroke-width="0.28" stroke-linejoin="round" d="M0,-2.66C0.27,-1.01 1.01,-0.27 2.66,0C1.01,0.27 0.27,1.01 0,2.66C-0.27,1.01 -1.01,0.27 -2.66,0C-1.01,-0.27 -0.27,-1.01 0,-2.66Z"/></g></svg>'}
+document.addEventListener('animationiteration',function(ev){
+  var p=ev.target, d=p.parentNode; if(!p.classList||!p.classList.contains('ll')||!d||!d.classList.contains('sn')) return;
+  var kia=[].filter.call(d.parentNode.querySelectorAll('.sn'),function(x){return x!==d}).map(function(x){return +x.getAttribute('data-g')}), a, lan=0;
+  do{ a=30+Math.random()*135; lan++ }while(lan<30 && kia.some(function(x){return Math.abs(x-a)<=24}));
+  d.setAttribute('data-g',a.toFixed(0)); var r=41+Math.random()*5, t=a*Math.PI/180;
+  d.setAttribute('transform','translate('+(Math.sin(t)*r).toFixed(1)+' '+(-Math.cos(t)*r).toFixed(1)+') scale('+(.8+Math.random()*.5).toFixed(2)+')');
+});
+
 /* ---------- chữ thương hiệu: ba kiểu, dùng xen kẽ cho đỡ lặp ----------
    'b' sao nằm trong chữ o (đầu trang) · 'f' sao giữa nét kẻ, chữ hoa (chân trang) · 'a' sao đậu trên chữ (trang phụ).
    Chỉ vẽ kiểu khi tên thương hiệu là "Jadora"; đổi tên trong app thì hiện chữ thường. */
@@ -81,7 +92,7 @@ function veDau(){
   el.innerHTML=
    '<div class="bao">'+e((CH.vanChuyen||{}).ghiChu||'')+'</div>'+
    '<header class="dau'+(el.dataset.trong?' trong':'')+'"><div class="bb dau-trong">'+
-     '<a class="logo" href="index.html">'+chuTH('b')+'</a>'+
+     '<a class="logo" href="index.html">'+logoTH()+chuTH('b')+'</a>'+
      '<nav class="menu">'+mn.map(function(m){return '<a href="'+m[0]+'"'+(m[0]===trang?' class="chon"':'')+'>'+m[1]+'</a>'}).join('')+'</nav>'+
      '<div class="cong-cu">'+
        '<a class="gio-nut" href="gio-hang.html">Giỏ <span class="gio-so">0</span></a>'+

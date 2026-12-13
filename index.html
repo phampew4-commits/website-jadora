@@ -8,11 +8,11 @@
 <title>Jadora — Ngọc phỉ thuý & đồ thủ công</title>
 <meta name="description" content="Phỉ thuý tự nhiên và charm vàng 18K, mỗi món được chọn và xâu bằng tay.">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=261213132147">
-<link rel="stylesheet" href="css/mau.css?v=261213132147">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261213132147">
-<link rel="stylesheet" href="css/khop-mau.css?v=261213132147">
-<link rel="stylesheet" href="css/dau.css?v=261213132147">
+<link rel="stylesheet" href="css/style.css?v=261213133532">
+<link rel="stylesheet" href="css/mau.css?v=261213133532">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261213133532">
+<link rel="stylesheet" href="css/khop-mau.css?v=261213133532">
+<link rel="stylesheet" href="css/dau.css?v=261213133532">
 </head>
 <body>
 <div id="dau"></div>
@@ -143,12 +143,19 @@
   </div>
 </section>
 
-<!-- 6. Khối ghim 3 bước -->
-<div class="buoc-cuon" data-buoc="3" id="buoc">
+<!-- 6. Khối ghim: logo giữa hai dòng chữ → ngôi sao phóng to mở ra video nền → ba câu hiện dần từng chữ, ảnh nhấp nhô quanh chữ.
+     5 bước cuộn: 0–1 là đoạn mở (logo, sao phóng to), 2–4 là ba câu. Đổi video nền: sửa poster và data-src bên dưới. -->
+<div class="buoc-cuon tn" data-buoc="5" id="buoc">
   <section class="buoc-ghim">
-    <div class="loi" data-b="0"><h2>Mỗi viên ngọc mang một <em>sắc xanh</em> không viên nào <em>lặp lại</em>.</h2></div>
-    <div class="loi" data-b="1"><h2>Được xâu <em>chậm rãi</em>, từng viên một, bằng <em>đôi tay</em>.</h2></div>
-    <div class="loi" data-b="2"><div><h2>Đeo trên <em>cổ tay bạn</em>, cho những ngày <em>đáng nhớ</em>.</h2><p style="margin-top:30px"><a class="nut vien" href="san-pham.html">Vào cửa hàng</a></p></div></div>
+    <div class="tn-nen" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/bia-3.webp" data-src="video/bia-3.mp4"></video><i></i></div>
+    <div class="tn-mo">
+      <p>Ngọc thật,<br><em>chọn bằng tay.</em></p>
+      <div class="tn-logo" id="tn-logo"></div>
+      <p>Xâu chậm rãi,<br><em>từng viên một.</em></p>
+    </div>
+    <div class="loi" data-b="2"><h2>Mỗi viên ngọc mang một <em>sắc xanh</em> không viên nào <em>lặp lại</em>.</h2></div>
+    <div class="loi" data-b="3"><h2>Được xâu <em>chậm rãi</em>, từng viên một, bằng <em>đôi tay</em>.</h2></div>
+    <div class="loi" data-b="4"><div><h2>Đeo trên <em>cổ tay bạn</em>, cho những ngày <em>đáng nhớ</em>.</h2><p style="margin-top:30px"><a class="nut vien" href="san-pham.html">Vào cửa hàng</a></p></div></div>
   </section>
 </div>
 
@@ -230,10 +237,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261213132147"></script>
-<script src="js/hieu-ung.js?v=261213132147"></script>
-<script src="js/dau.js?v=261213132147"></script>
-<script src="js/khach.js?v=261213132147"></script>
+<script src="js/chung.js?v=261213133532"></script>
+<script src="js/hieu-ung.js?v=261213133532"></script>
+<script src="js/dau.js?v=261213133532"></script>
+<script src="js/khach.js?v=261213133532"></script>
 <script>
 var ICON = {
   khien:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
@@ -445,10 +452,31 @@ khoiDong(function(){
     [mp,'Miễn phí giao hàng cho đơn từ mức này.']
   ].map(function(s,i){return '<li class="len" style="--i:'+i+'"><b'+(typeof s[0]==='number'?' data-dem="'+s[0]+'"':' data-dem="'+(V.mienPhiTu/1e6)+'" data-le="'+((V.mienPhiTu/1e6)%1?1:0)+'" data-sau="tr"')+'>'+s[0]+'</b><span>'+s[1]+'</span></li>'}).join('');
 
-  /* 6. khối ghim 3 bước */
-  var ghim=$('#buoc .buoc-ghim');
+  /* 6. khối ghim: logo mở ra video nền, ba câu hiện dần từng chữ theo cuộn, ảnh nhấp nhô quanh chữ.
+     Việc bật/tắt ảnh và câu theo bước do buocCuon (js/hieu-ung.js) lo; ở đây lo đoạn mở và chữ sáng dần. */
+  var khoi6=$('#buoc'), ghim=$('#buoc .buoc-ghim'), mo6=ghim.querySelector('.tn-mo'), logo6=$('#tn-logo');
+  logo6.innerHTML=logoTH();
   [chuoi.slice(6,9),chuoi.slice(9,12),charm.slice(0,3)].forEach(function(ds,b){
-    ds.forEach(function(x,i){ghim.insertAdjacentHTML('afterbegin','<div class="a p'+b+(i+1)+'" data-b="'+b+'" aria-hidden="true">'+img(x.anh[1]||x.anh[0],400)+'</div>')})});
+    ds.forEach(function(x,i){mo6.insertAdjacentHTML('afterend','<div class="a p'+b+(i+1)+'" data-b="'+(b+2)+'" aria-hidden="true">'+img(x.anh[1]||x.anh[0],400)+'</div>')})});
+  function tachTu(n){ [].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===1) return tachTu(c); if(c.nodeType!==3) return;
+    var f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return;
+      if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(' ')); else { var sp=document.createElement('span'); sp.className='tu'; sp.textContent=t; f.appendChild(sp) } });
+    n.replaceChild(f,c) }) }
+  var loi6=[].slice.call(ghim.querySelectorAll('.loi')).map(function(l){ var h=l.querySelector('h2'); tachTu(h); return [].slice.call(h.querySelectorAll('.tu')) });
+  var vd6=ghim.querySelector('video'), day6=null;
+  function cuon6(){
+    var b=khoi6.getBoundingClientRect(); if(b.bottom<-300||b.top>innerHeight+300) return;
+    var di=Math.max(1,b.height-innerHeight), p=Math.min(1,Math.max(0,-b.top/di))*5,
+        g=Math.min(1,Math.max(0,(p-.3)/1.5)), ge=g*g*(3-2*g),            /* g: ngôi sao phóng to tới đâu, 0 … 1 */
+        s0=logo6.offsetWidth*.519, s1=Math.hypot(innerWidth,innerHeight)*2.5;   /* cỡ sao lúc đầu (khớp sao trong logo) và lúc phủ kín màn hình */
+    khoi6.style.setProperty('--tn-g',g.toFixed(3)); khoi6.style.setProperty('--tn-s',(s0*Math.pow(s1/Math.max(1,s0),ge)).toFixed(1)+'px');
+    var d=g>=1; if(d!==day6){ day6=d; khoi6.classList.toggle('tn-day',d) }
+    loi6.forEach(function(tu,k){ var q=Math.min(1,Math.max(0,(p-(k+2))/.55)), n=Math.ceil(q*tu.length); tu.forEach(function(t,i){ t.classList.toggle('ro',i<n) }) });
+  }
+  addEventListener('scroll',cuon6,{passive:true}); addEventListener('resize',cuon6); cuon6();
+  if(vd6&&'IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(en){
+    if(en.isIntersecting){ if(!vd6.getAttribute('src')) vd6.src=vd6.dataset.src; var c=vd6.play(); if(c&&c.catch) c.catch(function(){}) } else vd6.pause() }) },{rootMargin:'500px 0px'}).observe(khoi6);
 
   /* 7. ảnh lớn + băng chuyền: nền là VIDEO của đúng chuỗi đang chọn (chuỗi chưa có video thì nền là ảnh trôi chậm) */
   (window.VIDEO_SAN||Promise.resolve({})).then(function(){ return fetch('data/video-co.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}) }).then(function(CO_VIDEO){
@@ -626,6 +654,6 @@ khoiDong(function(){
   hieuUng();
 });
 </script>
-<script src="js/lucian-web.js?v=261213132147"></script>
+<script src="js/lucian-web.js?v=261213133532"></script>
 </body>
 </html>

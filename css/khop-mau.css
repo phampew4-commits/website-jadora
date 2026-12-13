@@ -601,3 +601,6 @@
 }
 /* khối xưởng nằm sát khối ghim mới: khối ghim có nền riêng nên bỏ khoảng cách dưới của xưởng, không thì lộ một dải trắng */
 .xq3{margin-bottom:0}
+/* đoạn mở: bỏ ngôi sao tô đặc của logo để ảnh nền lộ ra ngay trong hình ngôi sao (ô khoét .tn-nen nằm đúng chỗ đó) */
+.tn-logo .jd-logo>path{opacity:0}
+@media(prefers-reduced-motion:reduce){.tn-logo .jd-logo>path{opacity:1}}

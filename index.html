@@ -8,11 +8,11 @@
 <title>Jadora — Ngọc phỉ thuý & đồ thủ công</title>
 <meta name="description" content="Phỉ thuý tự nhiên và charm vàng 18K, mỗi món được chọn và xâu bằng tay.">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=261213135027">
-<link rel="stylesheet" href="css/mau.css?v=261213135027">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261213135027">
-<link rel="stylesheet" href="css/khop-mau.css?v=261213135027">
-<link rel="stylesheet" href="css/dau.css?v=261213135027">
+<link rel="stylesheet" href="css/style.css?v=261213135140">
+<link rel="stylesheet" href="css/mau.css?v=261213135140">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261213135140">
+<link rel="stylesheet" href="css/khop-mau.css?v=261213135140">
+<link rel="stylesheet" href="css/dau.css?v=261213135140">
 </head>
 <body>
 <div id="dau"></div>
@@ -65,10 +65,10 @@
 </section>
 
 <!-- 6. Khối ghim: logo giữa hai dòng chữ → ngôi sao phóng to mở ra video nền → ba câu hiện dần từng chữ, ảnh nhấp nhô quanh chữ.
-     5 bước cuộn: 0–1 là đoạn mở (logo, sao phóng to), 2–4 là ba câu. Đổi video nền: sửa poster và data-src bên dưới. -->
+     5 bước cuộn: 0–1 là đoạn mở (logo, sao phóng to), 2–4 là ba câu. Đổi video nền: sửa poster, data-src (bản nhẹ cho điện thoại) và data-src-to (bản lớn cho màn rộng) bên dưới. -->
 <div class="buoc-cuon tn" data-buoc="5" id="buoc">
   <section class="buoc-ghim">
-    <div class="tn-nen" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/bia-3.webp" data-src="video/bia-3.mp4"></video><i></i></div>
+    <div class="tn-nen" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/bia-3.webp" data-src="video/bia-3.mp4" data-src-to="video/bia-3-net.mp4"></video><i></i></div>
     <div class="tn-mo">
       <p>Ngọc thật,<br><em>chọn bằng tay.</em></p>
       <div class="tn-logo" id="tn-logo"></div>
@@ -237,10 +237,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261213135027"></script>
-<script src="js/hieu-ung.js?v=261213135027"></script>
-<script src="js/dau.js?v=261213135027"></script>
-<script src="js/khach.js?v=261213135027"></script>
+<script src="js/chung.js?v=261213135140"></script>
+<script src="js/hieu-ung.js?v=261213135140"></script>
+<script src="js/dau.js?v=261213135140"></script>
+<script src="js/khach.js?v=261213135140"></script>
 <script>
 var ICON = {
   khien:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
@@ -476,7 +476,7 @@ khoiDong(function(){
   }
   addEventListener('scroll',cuon6,{passive:true}); addEventListener('resize',cuon6); cuon6();
   if(vd6&&'IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(en){
-    if(en.isIntersecting){ if(!vd6.getAttribute('src')) vd6.src=vd6.dataset.src; var c=vd6.play(); if(c&&c.catch) c.catch(function(){}) } else vd6.pause() }) },{rootMargin:'500px 0px'}).observe(khoi6);
+    if(en.isIntersecting){ if(!vd6.getAttribute('src')) vd6.src=(innerWidth*(devicePixelRatio||1)>1300&&vd6.dataset.srcTo)||vd6.dataset.src;   /* màn lớn dùng bản 1920 đã làm nét, điện thoại dùng bản nhẹ */ var c=vd6.play(); if(c&&c.catch) c.catch(function(){}) } else vd6.pause() }) },{rootMargin:'500px 0px'}).observe(khoi6);
 
   /* 7. ảnh lớn + băng chuyền: nền là VIDEO của đúng chuỗi đang chọn (chuỗi chưa có video thì nền là ảnh trôi chậm) */
   (window.VIDEO_SAN||Promise.resolve({})).then(function(){ return fetch('data/video-co.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}) }).then(function(CO_VIDEO){
@@ -654,6 +654,6 @@ khoiDong(function(){
   hieuUng();
 });
 </script>
-<script src="js/lucian-web.js?v=261213135027"></script>
+<script src="js/lucian-web.js?v=261213135140"></script>
 </body>
 </html>

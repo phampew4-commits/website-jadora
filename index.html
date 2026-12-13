@@ -8,11 +8,11 @@
 <title>Jadora — Ngọc phỉ thuý & đồ thủ công</title>
 <meta name="description" content="Phỉ thuý tự nhiên và charm vàng 18K, mỗi món được chọn và xâu bằng tay.">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=261213134902">
-<link rel="stylesheet" href="css/mau.css?v=261213134902">
-<link rel="stylesheet" href="css/hieu-ung.css?v=261213134902">
-<link rel="stylesheet" href="css/khop-mau.css?v=261213134902">
-<link rel="stylesheet" href="css/dau.css?v=261213134902">
+<link rel="stylesheet" href="css/style.css?v=261213135027">
+<link rel="stylesheet" href="css/mau.css?v=261213135027">
+<link rel="stylesheet" href="css/hieu-ung.css?v=261213135027">
+<link rel="stylesheet" href="css/khop-mau.css?v=261213135027">
+<link rel="stylesheet" href="css/dau.css?v=261213135027">
 </head>
 <body>
 <div id="dau"></div>
@@ -63,6 +63,22 @@
     <ul class="so-luoi" id="con-so"></ul>
   </div>
 </section>
+
+<!-- 6. Khối ghim: logo giữa hai dòng chữ → ngôi sao phóng to mở ra video nền → ba câu hiện dần từng chữ, ảnh nhấp nhô quanh chữ.
+     5 bước cuộn: 0–1 là đoạn mở (logo, sao phóng to), 2–4 là ba câu. Đổi video nền: sửa poster và data-src bên dưới. -->
+<div class="buoc-cuon tn" data-buoc="5" id="buoc">
+  <section class="buoc-ghim">
+    <div class="tn-nen" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/bia-3.webp" data-src="video/bia-3.mp4"></video><i></i></div>
+    <div class="tn-mo">
+      <p>Ngọc thật,<br><em>chọn bằng tay.</em></p>
+      <div class="tn-logo" id="tn-logo"></div>
+      <p>Xâu chậm rãi,<br><em>từng viên một.</em></p>
+    </div>
+    <div class="loi" data-b="2"><h2>Mỗi viên ngọc mang một <em>sắc xanh</em> không viên nào <em>lặp lại</em>.</h2></div>
+    <div class="loi" data-b="3"><h2>Được xâu <em>chậm rãi</em>, từng viên một, bằng <em>đôi tay</em>.</h2></div>
+    <div class="loi" data-b="4"><div><h2>Đeo trên <em>cổ tay bạn</em>, cho những ngày <em>đáng nhớ</em>.</h2><p style="margin-top:30px"><a class="nut vien" href="san-pham.html">Vào cửa hàng</a></p></div></div>
+  </section>
+</div>
 
 <!-- 9b. Xưởng phối chuỗi 3D: cao một màn hình, cảnh phòng làm việc ấm cúng bên cửa sổ, chuỗi 3D đặt trên khung dựng gỗ -->
 <section class="xq3" id="xuong-qc">
@@ -143,22 +159,6 @@
   </div>
 </section>
 
-<!-- 6. Khối ghim: logo giữa hai dòng chữ → ngôi sao phóng to mở ra video nền → ba câu hiện dần từng chữ, ảnh nhấp nhô quanh chữ.
-     5 bước cuộn: 0–1 là đoạn mở (logo, sao phóng to), 2–4 là ba câu. Đổi video nền: sửa poster và data-src bên dưới. -->
-<div class="buoc-cuon tn" data-buoc="5" id="buoc">
-  <section class="buoc-ghim">
-    <div class="tn-nen" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/bia-3.webp" data-src="video/bia-3.mp4"></video><i></i></div>
-    <div class="tn-mo">
-      <p>Ngọc thật,<br><em>chọn bằng tay.</em></p>
-      <div class="tn-logo" id="tn-logo"></div>
-      <p>Xâu chậm rãi,<br><em>từng viên một.</em></p>
-    </div>
-    <div class="loi" data-b="2"><h2>Mỗi viên ngọc mang một <em>sắc xanh</em> không viên nào <em>lặp lại</em>.</h2></div>
-    <div class="loi" data-b="3"><h2>Được xâu <em>chậm rãi</em>, từng viên một, bằng <em>đôi tay</em>.</h2></div>
-    <div class="loi" data-b="4"><div><h2>Đeo trên <em>cổ tay bạn</em>, cho những ngày <em>đáng nhớ</em>.</h2><p style="margin-top:30px"><a class="nut vien" href="san-pham.html">Vào cửa hàng</a></p></div></div>
-  </section>
-</div>
-
 <!-- 7. Ảnh lớn + băng chuyền sản phẩm -->
 <section class="xem2" id="xem"></section>
 
@@ -237,10 +237,10 @@
 
 <div id="chan"></div>
 
-<script src="js/chung.js?v=261213134902"></script>
-<script src="js/hieu-ung.js?v=261213134902"></script>
-<script src="js/dau.js?v=261213134902"></script>
-<script src="js/khach.js?v=261213134902"></script>
+<script src="js/chung.js?v=261213135027"></script>
+<script src="js/hieu-ung.js?v=261213135027"></script>
+<script src="js/dau.js?v=261213135027"></script>
+<script src="js/khach.js?v=261213135027"></script>
 <script>
 var ICON = {
   khien:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
@@ -654,6 +654,6 @@ khoiDong(function(){
   hieuUng();
 });
 </script>
-<script src="js/lucian-web.js?v=261213134902"></script>
+<script src="js/lucian-web.js?v=261213135027"></script>
 </body>
 </html>
